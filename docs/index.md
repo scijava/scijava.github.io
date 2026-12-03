@@ -13,65 +13,88 @@ This site is the maintainer handbook for the SciJava software stack and the shar
 
 Click any node to open its service or repository (nodes will link to handbook guide pages as each section lands).
 
+### Build, release, and BOM
+
 ```mermaid
 ---
 config:
   markdownAutoWrap: false
   flowchart:
-    nodeSpacing: 20
+    nodeSpacing: 24
     rankSpacing: 36
     wrappingWidth: 320
     padding: 10
 ---
 flowchart TD
-    subgraph Build["Build, release, and BOM"]
-        direction TB
-        Scripts["scijava-scripts"] -->|"CI & release"| Maven["`maven.scijava.org
+    Repos["Component repos"] -->|"releases"| Maven["`maven.scijava.org
 Maven Central`"]
-        Repos["Component repos"] -->|"releases"| Maven
-        Base["pom-scijava-base"] -->|"parent POM"| BOM["pom-scijava"]
-        Maven -->|"BOM versions"| BOM
-        BOM -->|"pombast"| Status["status.scijava.org"]
-        BOM -->|"pombast"| Javadoc["javadoc.scijava.org"]
-    end
+    Scripts["scijava-scripts"] -->|"CI & release"| Maven
+    Base["pom-scijava-base"] -->|"parent POM"| BOM["pom-scijava"]
+    Maven -->|"BOM versions"| BOM
+    BOM -->|"pombast"| Javadoc["javadoc.scijava.org"]
+    BOM -->|"pombast"| Status["status.scijava.org"]
 
-    subgraph Updates["ImageJ update sites"]
-        direction TB
-        Catalog["list-of-update-sites"] -->|"sites.xml"| Fiji["Fiji Updater"]
-        Sites["sites.imagej.net"] -->|"db.xml.gz"| Fiji
-    end
-
-    subgraph Web["ImageJ wiki and search"]
-        direction TB
-        WikiRepo["imagej.github.io"] -->|"Jekyll"| Wiki["imagej.net"]
-        Typesense["search-image-sc"] -->|"Typesense"| Wiki
-        SearchRepo["imagej/search"] -->|"portal"| SearchWeb["search.imagej.net"]
-    end
-
-    Maven -->|"JARs"| Sites
-    Maven -->|"POMs"| Wiki
-
-    Build -->|"daily checks"| Tests["website-tests"]
-    Updates -->|"daily checks"| Tests
-    Web -->|"daily checks"| Tests
-
-    click Scripts "https://github.com/scijava/scijava-scripts" "scijava/scijava-scripts"
     click Repos "https://github.com/scijava" "SciJava GitHub repositories"
+    click Scripts "https://github.com/scijava/scijava-scripts" "scijava/scijava-scripts"
     click Base "https://github.com/scijava/pom-scijava-base" "scijava/pom-scijava-base"
     click Maven "https://maven.scijava.org/" "maven.scijava.org"
     click BOM "https://github.com/scijava/pom-scijava" "scijava/pom-scijava"
-    click Status "https://status.scijava.org/" "status.scijava.org"
     click Javadoc "https://javadoc.scijava.org/" "javadoc.scijava.org"
+    click Status "https://status.scijava.org/" "status.scijava.org"
+```
+
+### ImageJ update sites
+
+Release JARs published to Maven are uploaded to update sites and discovered by the Fiji Updater through the curated catalog.
+
+```mermaid
+---
+config:
+  markdownAutoWrap: false
+  flowchart:
+    nodeSpacing: 24
+    rankSpacing: 36
+    wrappingWidth: 320
+    padding: 10
+---
+flowchart TD
+    Sites["sites.imagej.net"] -->|"db.xml.gz"| Fiji["Fiji Updater"]
+    Catalog["list-of-update-sites"] -->|"sites.xml"| Fiji
+
     click Sites "https://sites.imagej.net/" "sites.imagej.net"
     click Catalog "https://github.com/imagej/list-of-update-sites" "imagej/list-of-update-sites"
     click Fiji "https://imagej.net/update-sites/" "ImageJ update sites"
+```
+
+### ImageJ wiki and search
+
+Plugin sidebars on `imagej.net` also fetch released POM metadata from `maven.scijava.org` at page load.
+
+```mermaid
+---
+config:
+  markdownAutoWrap: false
+  flowchart:
+    nodeSpacing: 24
+    rankSpacing: 36
+    wrappingWidth: 320
+    padding: 10
+---
+flowchart TD
+    WikiRepo["imagej.github.io"] -->|"Jekyll"| Wiki["imagej.net"]
+    Typesense["search-image-sc"] -->|"Typesense"| Wiki
+    SearchRepo["imagej/search"] -->|"portal"| SearchWeb["search.imagej.net"]
+
     click WikiRepo "https://github.com/imagej/imagej.github.io" "imagej/imagej.github.io"
     click Typesense "https://github.com/uw-loci/search-image-sc" "uw-loci/search-image-sc"
     click Wiki "https://imagej.net/" "imagej.net"
     click SearchRepo "https://github.com/imagej/search" "imagej/search"
     click SearchWeb "https://search.imagej.net/" "search.imagej.net"
-    click Tests "https://github.com/uw-loci/website-tests" "uw-loci/website-tests"
 ```
+
+### Global verification testing
+
+[uw-loci/website-tests](https://github.com/uw-loci/website-tests) runs daily public cram tests monitoring live endpoints across the services above (`maven.scijava.org`, `javadoc.scijava.org`, `status.scijava.org`, `sites.imagej.net`, `imagej.net`, and `search.imagej.net`).
 
 ## Planned handbook sections
 
