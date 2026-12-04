@@ -45,6 +45,7 @@ MAX_EDGE_SPAN_RATIO = 0.65
 LONG_DETOUR_EDGE_PX = 450.0
 MAX_DETOUR_RATIO = 1.45
 MAX_CLIP_OVERFLOW_PX = 3.0
+MAX_CENTER_OFFSET_PX = 8.0
 
 SHADOW_HOOK_JS = """
 const origAttachShadow = Element.prototype.attachShadow;
@@ -145,6 +146,12 @@ MERMAID_METRICS_JS = """() => {
         const quadCov = qHit.map((h, i) => qTot[i] ? +(h / qTot[i]).toFixed(2) : 0);
         const totalCov = +(qHit.reduce((a, b) => a + b, 0) / (gridN * gridN)).toFixed(2);
 
+        const hostCenter = hostRect.left + hostRect.width / 2;
+        const svgCenter = svgRect.left + svgRect.width / 2;
+        const centerOffsetPx = hostRect.width - svgRect.width > 20
+            ? +Math.abs(svgCenter - hostCenter).toFixed(1)
+            : 0;
+
         return {
             idx,
             rendered: true,
@@ -156,6 +163,7 @@ MERMAID_METRICS_JS = """() => {
             vbH: Math.round(vbH),
             scale: +scale.toFixed(2),
             effectiveFontPx: +(medianFont * scale).toFixed(1),
+            centerOffsetPx,
             aspectRatio: svgRect.height > 0 ? +(svgRect.width / svgRect.height).toFixed(2) : 0,
             nodeCount: nodes.length,
             clusterCount: clusters.length,
@@ -307,6 +315,13 @@ def evaluate_diagram(metrics: dict[str, Any]) -> tuple[list[str], list[str]]:
         labels = ", ".join(n["label"] for n in metrics["clippedNodes"][:3])
         failures.append(
             f"Diagram #{metrics['idx']} has text clipping outside node box(es): {labels}."
+        )
+
+    center_offset = metrics.get("centerOffsetPx", 0)
+    if center_offset > MAX_CENTER_OFFSET_PX:
+        failures.append(
+            f"Diagram #{metrics['idx']} is not horizontally centered in its reading column "
+            f"(center offset {center_offset}px > {MAX_CENTER_OFFSET_PX}px)."
         )
 
     aspect = metrics["aspectRatio"]

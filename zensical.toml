@@ -5,6 +5,7 @@ site_description = "Maintainer documentation for the SciJava software ecosystem.
 repo_url = "https://github.com/scijava/scijava.github.io"
 repo_name = "scijava/scijava.github.io"
 edit_uri = "edit/master/docs/"
+extra_css = ["stylesheets/extra.css"]
 
 nav = [
   { "Home" = "index.md" },

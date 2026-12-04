@@ -9,6 +9,7 @@ Mermaid diagrams render inline as crisp, clickable SVGs inside the article readi
 - `diagram-balance` avoids sprawling multi-subgraph layouts that leave empty quadrants (`< 5%` coverage) or wasted canvas (`< 45%` occupied coverage).
 - `diagram-routing` flags long cross-section pipes (`> 65%` of diagram span or `> 450px` with detour ratio `> 1.45x`) that indicate sections should be split into separate diagrams.
 - `diagram-links` verifies clickable `click` nodes exist inside the SVG and any relative handbook links resolve with HTTP 200.
+- `diagram-centered` verifies every diagram narrower than the reading column is horizontally centered (`centerOffsetPx <= 8px`).
 - `diagram-visual-review` requires opening light and dark PNG screenshots with an image viewer to judge real human readability.
 
 ## How to get to it (user POV)

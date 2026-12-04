@@ -1,0 +1,5 @@
+div.mermaid {
+  display: flex;
+  justify-content: center;
+  margin: 1.25em 0;
+}
