@@ -34,13 +34,13 @@ Maven Central`"]
     BOM -->|"pombast"| Javadoc["javadoc.scijava.org"]
     BOM -->|"pombast"| Status["status.scijava.org"]
 
-    click Repos "develop/lifecycle/" "Development and release lifecycle"
-    click Scripts "develop/ci-and-releasing/" "CI and release scripts"
-    click Base "develop/parent-poms/" "Parent POMs and the SciJava BOM"
-    click Maven "develop/maven-and-repos/" "Maven repositories and deployment"
-    click BOM "develop/parent-poms/" "Parent POMs and the SciJava BOM"
-    click Javadoc "develop/javadoc/" "Hosted Javadoc (javadoc.scijava.org)"
-    click Status "develop/pombast/" "BOM validation with pombast"
+    click Repos "libraries/lifecycle/" "Development and release lifecycle"
+    click Scripts "libraries/ci-and-releasing/" "CI and release scripts"
+    click Base "libraries/parent-poms/" "Parent POMs and the SciJava BOM"
+    click Maven "libraries/maven-and-repos/" "Maven repositories and deployment"
+    click BOM "libraries/parent-poms/" "Parent POMs and the SciJava BOM"
+    click Javadoc "libraries/javadoc/" "Hosted Javadoc (javadoc.scijava.org)"
+    click Status "libraries/pombast/" "BOM validation with pombast"
 ```
 
 ### ImageJ update sites
@@ -98,6 +98,6 @@ flowchart TD
 
 ## Handbook sections
 
-- **Develop:** [Maven repositories](develop/maven-and-repos.md), [Parent POMs and BOM](develop/parent-poms.md), [CI and release scripts](develop/ci-and-releasing.md), [Release lifecycle](develop/lifecycle.md), [BOM validation (`pombast`)](develop/pombast.md), and [Hosted Javadoc](develop/javadoc.md).
+- **Libraries:** [Maven repositories](libraries/maven-and-repos.md), [Parent POMs and BOM](libraries/parent-poms.md), [CI and release scripts](libraries/ci-and-releasing.md), [Release lifecycle](libraries/lifecycle.md), [BOM validation (`pombast`)](libraries/pombast.md), and [Hosted Javadoc](libraries/javadoc.md).
 - **Infrastructure:** [Hosting overview](infrastructure/hosting-overview.md), [ImageJ update sites](infrastructure/update-sites.md), [ImageJ wiki (`imagej.net`)](infrastructure/imagej-wiki.md), and [Search services](infrastructure/search.md).
 - **Reference:** [Glossary](glossary.md) and [About SciJava](about/index.md).

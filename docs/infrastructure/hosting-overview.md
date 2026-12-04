@@ -34,11 +34,11 @@ sites.imagej.net, search.image.sc`"]
 | Service | Backing technology | Hosting model | Maintenance guide |
 |---|---|---|---|
 | [scijava.org](https://scijava.org/) | Zensical (`scijava/scijava.github.io`) | GitHub Pages | This repository |
-| [status.scijava.org](https://status.scijava.org/) | `pombast` HTML and JSON (`scijava/pom-scijava` CI) | GitHub Pages | [BOM validation (pombast)](../develop/pombast.md) |
+| [status.scijava.org](https://status.scijava.org/) | `pombast` HTML and JSON (`scijava/pom-scijava` CI) | GitHub Pages | [BOM validation (pombast)](../libraries/pombast.md) |
 | [imagej.net](https://imagej.net/) | Jekyll and Liquid (`imagej/imagej.github.io`) | GitHub Pages | [ImageJ wiki](imagej-wiki.md) |
 | [search.imagej.net](https://search.imagej.net/) | Static portal (`imagej/search`) | GitHub Pages | [Search services](search.md) |
-| [maven.scijava.org](https://maven.scijava.org/) | Sonatype Nexus behind Apache | UW-LOCI | [Maven repositories](../develop/maven-and-repos.md) |
-| [javadoc.scijava.org](https://javadoc.scijava.org/) | Versioned HTML built by `pombast javadoc` | UW-LOCI | [Hosted Javadoc](../develop/javadoc.md) |
+| [maven.scijava.org](https://maven.scijava.org/) | Sonatype Nexus behind Apache | UW-LOCI | [Maven repositories](../libraries/maven-and-repos.md) |
+| [javadoc.scijava.org](https://javadoc.scijava.org/) | Versioned HTML built by `pombast javadoc` | UW-LOCI | [Hosted Javadoc](../libraries/javadoc.md) |
 | [sites.imagej.net](https://sites.imagej.net/) | Apache HTTPS and WebDAV file store | UW-LOCI | [ImageJ update sites](update-sites.md) |
 | `search.image.sc` | Typesense (`uw-loci/search-image-sc`) | UW-LOCI | [Search services](search.md) |
 

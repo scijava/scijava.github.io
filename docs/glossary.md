@@ -13,7 +13,7 @@ A versioned Maven package identified by `groupId:artifactId:version`, published 
 
 ## Bill of Materials (BOM)
 
-A parent POM (`org.scijava:pom-scijava`) that declares compatible `<dependencyManagement>` versions for ~620 ecosystem and third-party artifacts so downstream projects stay aligned. See [Parent POMs and the SciJava BOM](develop/parent-poms.md).
+A parent POM (`org.scijava:pom-scijava`) that declares compatible `<dependencyManagement>` versions for ~620 ecosystem and third-party artifacts so downstream projects stay aligned. See [Parent POMs and the SciJava BOM](libraries/parent-poms.md).
 
 ## Channel
 
@@ -25,7 +25,7 @@ A dependency version declared in `pom-scijava`'s `<dependencyManagement>` using 
 
 ## Melt
 
-A `pombast melt` check that resolves all managed `pom-scijava` artifacts together into one synthetic classpath to catch duplicate classes and split packages. See [BOM validation with `pombast`](develop/pombast.md).
+A `pombast melt` check that resolves all managed `pom-scijava` artifacts together into one synthetic classpath to catch duplicate classes and split packages. See [BOM validation with `pombast`](libraries/pombast.md).
 
 ## Outside Collaborator
 
@@ -37,11 +37,11 @@ A Maven POM extended via `<parent>` to inherit shared build configuration (`pom-
 
 ## Release
 
-An immutable, tagged version (no `-SNAPSHOT` suffix) built and deployed by GitHub Actions (`ci-build.sh`) after running `release-version.sh`. See [Development and release lifecycle](develop/lifecycle.md).
+An immutable, tagged version (no `-SNAPSHOT` suffix) built and deployed by GitHub Actions (`ci-build.sh`) after running `release-version.sh`. See [Development and release lifecycle](libraries/lifecycle.md).
 
 ## Smelt
 
-A `pombast smelt` compatibility suite that checks out each managed component's released Git tag, injects the candidate BOM `<dependencyManagement>`, and runs both `binary-test` (bytecode compatibility) and `source-build` (compile and test compatibility). See [BOM validation with `pombast`](develop/pombast.md).
+A `pombast smelt` compatibility suite that checks out each managed component's released Git tag, injects the candidate BOM `<dependencyManagement>`, and runs both `binary-test` (bytecode compatibility) and `source-build` (compile and test compatibility). See [BOM validation with `pombast`](libraries/pombast.md).
 
 ## SNAPSHOT
 
