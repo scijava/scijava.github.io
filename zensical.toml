@@ -13,6 +13,8 @@ nav = [
     { "Maven repositories" = "develop/maven-and-repos.md" },
     { "Parent POMs and BOM" = "develop/parent-poms.md" },
     { "CI and releasing" = "develop/ci-and-releasing.md" },
+    { "BOM validation (pombast)" = "develop/pombast.md" },
+    { "Hosted Javadoc" = "develop/javadoc.md" },
   ] },
 ]
 

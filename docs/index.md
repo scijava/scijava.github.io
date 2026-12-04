@@ -39,8 +39,8 @@ Maven Central`"]
     click Base "develop/parent-poms/" "Parent POMs and the SciJava BOM"
     click Maven "develop/maven-and-repos/" "Maven repositories and deployment"
     click BOM "develop/parent-poms/" "Parent POMs and the SciJava BOM"
-    click Javadoc "https://javadoc.scijava.org/" "javadoc.scijava.org"
-    click Status "https://status.scijava.org/" "status.scijava.org"
+    click Javadoc "develop/javadoc/" "Hosted Javadoc (javadoc.scijava.org)"
+    click Status "develop/pombast/" "BOM validation with pombast"
 ```
 
 ### ImageJ update sites
