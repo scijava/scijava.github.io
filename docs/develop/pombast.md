@@ -42,8 +42,8 @@ flowchart TD
 2. Uses `jgo` (`java-info`) to select the required JDK version for each component.
 3. Rewrites each checkout's `pom.xml` by hardcoding direct dependency versions and injecting the candidate BOM's `<dependencyManagement>` block, leaving `<parent>` intact so projects that do not extend `pom-scijava` still test cleanly.
 4. Runs two checks per component, saving logs under `target/pombast/`:
-   - **`binary-test`:** Unpacks the released JAR into `target/classes`, compiles and runs unit tests against BOM versions, and catches runtime bytecode breakages (`NoSuchMethodError`, `NoSuchFieldError`).
-   - **`source-build`:** Cleans `target/`, recompiles main and test sources from scratch against BOM versions, and runs tests to catch compile-time breakages (such as overload ambiguity).
+    - **`binary-test`:** Unpacks the released JAR into `target/classes`, compiles and runs unit tests against BOM versions, and catches runtime bytecode breakages (`NoSuchMethodError`, `NoSuchFieldError`).
+    - **`source-build`:** Cleans `target/`, recompiles main and test sources from scratch against BOM versions, and runs tests to catch compile-time breakages (such as overload ambiguity).
 
 Per-component overrides live in `pombast.toml` with comments: `skip-tests` for hardware-only suites unavailable on CI (such as OpenCL tests) and `[remove-tests]` for slow remote or known flaky tests. Local runs may still fail on native system dependencies (such as `libblosc1` for `n5-blosc`) that CI installs in `.github/setup-build.sh`.
 
@@ -65,7 +65,7 @@ Key triage features on `status.scijava.org`:
 
 ## `pombast team` and POM `<role>` semantics
 
-`pombast team` reads `<developers>` and `<contributors>` `<role>` tags from released Maven POMs (validated by `pom-scijava-base` Enforcer rules) and maps open GitHub issues and PRs onto the Team tab on `status.scijava.org`. Roles describe best-effort responsibilities without strict SLAs:
+`pombast team` reads `<developers>` and `<contributors>` `<role>` tags from released Maven POMs (validated by [`pom-scijava-base`](parent-poms.md) Enforcer rules) and maps open GitHub issues and PRs onto the Team tab on `status.scijava.org`. Roles describe best-effort responsibilities without strict SLAs:
 
 | POM `<role>` | Responsibility | Dashboard metric |
 |---|---|---|

@@ -10,10 +10,10 @@ extra_css = ["stylesheets/extra.css"]
 nav = [
   { "Home" = "index.md" },
   { "Develop" = [
-    { "Release lifecycle" = "develop/lifecycle.md" },
     { "Maven repositories" = "develop/maven-and-repos.md" },
     { "Parent POMs and BOM" = "develop/parent-poms.md" },
-    { "CI and releasing" = "develop/ci-and-releasing.md" },
+    { "CI and release scripts" = "develop/ci-and-releasing.md" },
+    { "Release lifecycle" = "develop/lifecycle.md" },
     { "BOM validation (pombast)" = "develop/pombast.md" },
     { "Hosted Javadoc" = "develop/javadoc.md" },
   ] },

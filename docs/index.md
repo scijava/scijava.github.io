@@ -98,6 +98,6 @@ flowchart TD
 
 ## Handbook sections
 
-- **Develop:** [Release lifecycle](develop/lifecycle.md), [Maven repositories](develop/maven-and-repos.md), [Parent POMs and BOM](develop/parent-poms.md), [CI and releasing](develop/ci-and-releasing.md), [BOM validation (`pombast`)](develop/pombast.md), and [Hosted Javadoc](develop/javadoc.md).
+- **Develop:** [Maven repositories](develop/maven-and-repos.md), [Parent POMs and BOM](develop/parent-poms.md), [CI and release scripts](develop/ci-and-releasing.md), [Release lifecycle](develop/lifecycle.md), [BOM validation (`pombast`)](develop/pombast.md), and [Hosted Javadoc](develop/javadoc.md).
 - **Infrastructure:** [Hosting overview](infrastructure/hosting-overview.md), [ImageJ update sites](infrastructure/update-sites.md), [ImageJ wiki (`imagej.net`)](infrastructure/imagej-wiki.md), and [Search services](infrastructure/search.md).
 - **Reference:** [Glossary](glossary.md) and [About SciJava](about/index.md).

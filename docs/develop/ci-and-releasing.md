@@ -23,7 +23,7 @@ flowchart TD
     Setup -->|"normalized env"| Build["ci-build.sh"]
     Build -->|"tag with release.properties"| Perf["mvn release:perform"]
     Build -->|"main SNAPSHOT"| Snap["mvn -Pdeploy-to-scijava deploy"]
-    Build -->|"PR, fork, or NO_DEPLOY"| Check["mvn install javadoc:javadoc"]
+    Build -->|"PR, fork, NO_DEPLOY"| Check["mvn install javadoc:javadoc"]
 ```
 
 ## Core scripts
@@ -51,9 +51,12 @@ Running `release-version.sh [<version>]` performs these steps:
 Modern SciJava repositories use a single unified `.github/workflows/build.yml` workflow (replacing the obsolete split `build-main.yml` and `build-pr.yml` setup).
 
 - **Deployment guards:** `ci-build.sh` refuses to deploy when `NO_DEPLOY` is set, when `BUILD_REPOSITORY` does not match `${project.scm.url}` (forks), or on pull requests (`BUILD_BASE_REF` or `BUILD_HEAD_REF` set).
-- **Release tags (non-SNAPSHOT):** Requires `release.properties` on the tag commit. Checks `${releaseProfiles}` and requires `MAVEN_USER` and `MAVEN_PASS` for `deploy-to-scijava`, or `CENTRAL_USER`, `CENTRAL_PASS`, `SIGNING_ASC`, `GPG_KEY_NAME`, and `GPG_PASSPHRASE` for `sonatype-oss-release`. Runs `mvn release:perform`.
+- **Release tags (non-SNAPSHOT):** Requires `release.properties` on the tag commit. Checks `${releaseProfiles}` (defined in [Parent POMs and BOM](parent-poms.md#release-profiles)) and requires `MAVEN_USER` and `MAVEN_PASS` for `deploy-to-scijava`, or `CENTRAL_USER`, `CENTRAL_PASS`, `SIGNING_ASC`, `GPG_KEY_NAME`, and `GPG_PASSPHRASE` for `sonatype-oss-release`. Runs `mvn release:perform`.
+- **Legacy OSSRH warning:** Old `OSSRH_USER` and `OSSRH_PASS` secrets are obsolete after Sonatype retired OSSRH Jira. `ci-build.sh` warns if either variable is still set.
 - **Main branch `SNAPSHOT`:** Aborts if a stray `release.properties` exists, then runs `mvn -Pdeploy-to-scijava deploy` when `MAVEN_USER` and `MAVEN_PASS` are present.
 - **Pull requests and forks:** Runs `mvn install javadoc:javadoc` to verify compilation, unit tests, and Javadoc validity without publishing.
 - **Diagnostics:** Prints heuristic error lines (including Javadoc `error:` lines) and failing `target/surefire-reports/*.txt` files at the end of failed logs.
 
 > **Windows build note:** Multi-module `check-branch.sh` and Maven builds take roughly 2 minutes on Linux or macOS compared with 7 to 8 minutes on Windows due to filesystem locking.
+
+For the end-to-end workflow tying branching, releasing, BOM updates, and consumer distribution together, continue to [Release lifecycle](lifecycle.md).

@@ -31,11 +31,11 @@ run-all-checks.sh`"]
 
 - **Generator:** GitHub Pages with Jekyll, Liquid templates, kramdown, Rouge syntax highlighting, and Typesense plus InstantSearch.js for search.
 - **CI workflow (`.github/workflows/build.yml`):** Runs on `push` and `pull_request` to `main` using Ruby 4.0 and Node 24, builds via `bundle exec jekyll build`, and runs `_bin/run-all-checks.sh`:
-  - `check-page-generation.sh`
-  - `check-user-ids.sh`
-  - `check-include-usage.sh` and `check-include-help.sh`
-  - `check-html-ids.sh`
-  - `check-accessibility.sh`
+    - `check-page-generation.sh`
+    - `check-user-ids.sh`
+    - `check-include-usage.sh` and `check-include-help.sh`
+    - `check-html-ids.sh`
+    - `check-accessibility.sh`
 - **Trade-offs:** Static rebuilds take roughly 2 to 10 minutes after merge, and editing uses GitHub Markdown rather than a WYSIWYG editor.
 
 ## Trusted-editor governance

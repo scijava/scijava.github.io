@@ -43,11 +43,11 @@ flowchart TD
 The public update site list is maintained in [imagej/list-of-update-sites](https://github.com/imagej/list-of-update-sites) inside `sites.yml` (fields: `name`, `id`, `url`, `description`, `maintainers`).
 
 - **PR validation (`check-pr.yml` -> `.github/build.sh`):**
-  1. `yamllint` checking YAML syntax and forbidding duplicate keys.
-  2. Duplicate `id:` check across all site entries.
-  3. Case-insensitive alphabetical sort check on community sites.
-  4. `generate-legacy-pages.py` rendering and XML-validating `sites.xml`, `sites_insecure.xml`, and `sites.html`.
-  5. `cram tests` (`tests/updater-urls.t`) verifying live V1 Updater redirects and `imagej.net/api.php` XML responses.
+    1. `yamllint` checking YAML syntax and forbidding duplicate keys.
+    2. Duplicate `id:` check across all site entries.
+    3. Case-insensitive alphabetical sort check on community sites.
+    4. `generate-legacy-pages.py` rendering and XML-validating `sites.xml`, `sites_insecure.xml`, and `sites.html`.
+    5. `cram tests` (`tests/updater-urls.t`) verifying live V1 Updater redirects and `imagej.net/api.php` XML responses.
 - **Deployment (`deploy.yml`):** Pushes `index.html`, `sites.yml`, `sites.xml`, and `sites_insecure.xml` to `gh-pages` on merges to `main`.
 - **Trusted-editor collaborator model:** New contributors submit a pull request for their first change. Once a maintainer reviews and merges a legitimate PR, they invite the author as an **Outside Collaborator** with write access scoped strictly to `imagej/list-of-update-sites` (never the `imagej` organization).
 
