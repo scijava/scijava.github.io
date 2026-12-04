@@ -16,6 +16,12 @@ nav = [
     { "BOM validation (pombast)" = "develop/pombast.md" },
     { "Hosted Javadoc" = "develop/javadoc.md" },
   ] },
+  { "Infrastructure" = [
+    { "Hosting overview" = "infrastructure/hosting-overview.md" },
+    { "ImageJ update sites" = "infrastructure/update-sites.md" },
+    { "ImageJ wiki (imagej.net)" = "infrastructure/imagej-wiki.md" },
+    { "Search services" = "infrastructure/search.md" },
+  ] },
 ]
 
 [project.theme]

@@ -61,9 +61,9 @@ flowchart TD
     Sites["sites.imagej.net"] -->|"db.xml.gz"| Fiji["Fiji Updater"]
     Catalog["list-of-update-sites"] -->|"sites.xml"| Fiji
 
-    click Sites "https://sites.imagej.net/" "sites.imagej.net"
-    click Catalog "https://github.com/imagej/list-of-update-sites" "imagej/list-of-update-sites"
-    click Fiji "https://imagej.net/update-sites/" "ImageJ update sites"
+    click Sites "infrastructure/update-sites/" "ImageJ update sites and registry"
+    click Catalog "infrastructure/update-sites/" "ImageJ update sites and registry"
+    click Fiji "infrastructure/update-sites/" "ImageJ update sites and registry"
 ```
 
 ### ImageJ wiki and search
@@ -85,11 +85,11 @@ flowchart TD
     Typesense["search-image-sc"] -->|"Typesense"| Wiki
     SearchRepo["imagej/search"] -->|"portal"| SearchWeb["search.imagej.net"]
 
-    click WikiRepo "https://github.com/imagej/imagej.github.io" "imagej/imagej.github.io"
-    click Typesense "https://github.com/uw-loci/search-image-sc" "uw-loci/search-image-sc"
-    click Wiki "https://imagej.net/" "imagej.net"
-    click SearchRepo "https://github.com/imagej/search" "imagej/search"
-    click SearchWeb "https://search.imagej.net/" "search.imagej.net"
+    click WikiRepo "infrastructure/imagej-wiki/" "ImageJ wiki (imagej.net)"
+    click Typesense "infrastructure/search/" "Search services"
+    click Wiki "infrastructure/imagej-wiki/" "ImageJ wiki (imagej.net)"
+    click SearchRepo "infrastructure/search/" "Search services"
+    click SearchWeb "infrastructure/search/" "Search services"
 ```
 
 ### Global verification testing
