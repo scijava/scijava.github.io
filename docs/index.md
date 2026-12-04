@@ -34,11 +34,11 @@ Maven Central`"]
     BOM -->|"pombast"| Javadoc["javadoc.scijava.org"]
     BOM -->|"pombast"| Status["status.scijava.org"]
 
-    click Repos "https://github.com/scijava" "SciJava GitHub repositories"
-    click Scripts "https://github.com/scijava/scijava-scripts" "scijava/scijava-scripts"
-    click Base "https://github.com/scijava/pom-scijava-base" "scijava/pom-scijava-base"
-    click Maven "https://maven.scijava.org/" "maven.scijava.org"
-    click BOM "https://github.com/scijava/pom-scijava" "scijava/pom-scijava"
+    click Repos "develop/lifecycle/" "Development and release lifecycle"
+    click Scripts "develop/ci-and-releasing/" "CI and release scripts"
+    click Base "develop/parent-poms/" "Parent POMs and the SciJava BOM"
+    click Maven "develop/maven-and-repos/" "Maven repositories and deployment"
+    click BOM "develop/parent-poms/" "Parent POMs and the SciJava BOM"
     click Javadoc "https://javadoc.scijava.org/" "javadoc.scijava.org"
     click Status "https://status.scijava.org/" "status.scijava.org"
 ```
