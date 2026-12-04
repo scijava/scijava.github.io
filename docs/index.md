@@ -11,7 +11,7 @@ This site is the maintainer handbook for the SciJava software stack and the shar
 
 ## Ecosystem map
 
-Click any node to open its service or repository (nodes will link to handbook guide pages as each section lands).
+Click any node to open its handbook guide.
 
 ### Build, release, and BOM
 
@@ -96,10 +96,8 @@ flowchart TD
 
 [uw-loci/website-tests](https://github.com/uw-loci/website-tests) runs daily public cram tests monitoring live endpoints across the services above (`maven.scijava.org`, `javadoc.scijava.org`, `status.scijava.org`, `sites.imagej.net`, `imagej.net`, and `search.imagej.net`).
 
-## Planned handbook sections
+## Handbook sections
 
-This site is being built incrementally. Upcoming sections cover:
-
-1. **Development and release (`/develop/`):** The five-phase release lifecycle, `maven.scijava.org` and Maven Central deployment, `pom-scijava-base` and `pom-scijava`, `scijava-scripts`, `pombast` (`melt`, `smelt`, `status`, `team`), and `javadoc.scijava.org`.
-2. **Infrastructure and governance (`/infrastructure/`):** High-level hosting overview, ImageJ update site internals and registry PR practices, `imagej.net` wiki maintenance, and search services (`search.imagej.net` and `search-image-sc`).
-3. **Glossary and about (`/glossary/`, `/about/`):** Shared term definitions with stable anchors and the SciJava collaboration overview.
+- **Develop:** [Release lifecycle](develop/lifecycle.md), [Maven repositories](develop/maven-and-repos.md), [Parent POMs and BOM](develop/parent-poms.md), [CI and releasing](develop/ci-and-releasing.md), [BOM validation (`pombast`)](develop/pombast.md), and [Hosted Javadoc](develop/javadoc.md).
+- **Infrastructure:** [Hosting overview](infrastructure/hosting-overview.md), [ImageJ update sites](infrastructure/update-sites.md), [ImageJ wiki (`imagej.net`)](infrastructure/imagej-wiki.md), and [Search services](infrastructure/search.md).
+- **Reference:** [Glossary](glossary.md) and [About SciJava](about/index.md).
