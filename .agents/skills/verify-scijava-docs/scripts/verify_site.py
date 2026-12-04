@@ -587,8 +587,15 @@ def cmd_search(args: argparse.Namespace) -> int:
     out_dir.mkdir(parents=True, exist_ok=True)
 
     search_json = json.loads((SITE_DIR / "search.json").read_text(encoding="utf-8"))
-    raw_json = json.dumps(search_json)
-    leaks = [d for d in ("roi-model", "scijava-common") if d in raw_json]
+    leaks = [
+        item.get("location", "")
+        for item in search_json.get("items", [])
+        if any(
+            item.get("location", "").startswith(prefix)
+            for prefix in ("roi-model/", "scijava-common/", "roi-model#", "scijava-common#")
+        )
+        or item.get("location", "") in ("roi-model", "scijava-common")
+    ]
 
     result: dict[str, Any] = {
         "evidence_dir": str(out_dir),
