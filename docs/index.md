@@ -5,7 +5,7 @@ description: Succinct technical handbook for maintaining SciJava, Maven, BOM, an
 
 # SciJava maintenance documentation
 
-This site is the maintainer handbook for the SciJava software stack and the shared infrastructure maintained by the SciJava and UW-LOCI team.
+This site is the maintainer handbook for the SciJava software stack and the shared infrastructure maintained by the SciJava team.
 
 > **Scope:** Maintainer guides live here on `scijava.org`. Community user guides and plugin-author tutorials live on [imagej.net](https://imagej.net/). Server inventories, configurations, and credentials stay private.
 

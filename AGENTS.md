@@ -4,7 +4,7 @@ Follow these repository rules whenever editing files in `scijava/scijava.github.
 
 ## Purpose and audience
 
-- `scijava.org` is a succinct, diagram-first maintenance handbook for SciJava and UW-LOCI maintainers.
+- `scijava.org` is a succinct, diagram-first maintenance handbook for SciJava maintainers.
 - Community user guides and plugin-author tutorials belong on `imagej.net`. Do not duplicate content across both sites.
 - Exhaustive CLI flag tables, POM property lists, and API docs belong in their owning code repositories and Javadoc. Link to them instead of copying them here.
 
