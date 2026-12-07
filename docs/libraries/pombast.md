@@ -5,7 +5,7 @@ description: How pombast verifies pom-scijava via melt and smelt, drives status.
 
 # BOM validation with `pombast`
 
-A Bill of Materials claims that ~620 component versions work together. [scijava/pombast](https://github.com/scijava/pombast) (Python, built on `jgo`, installed via `uv tool install`) tests that claim and generates the dashboards at [status.scijava.org](https://status.scijava.org/). It replaces the legacy `melting-pot` and `megamelt` shell scripts.
+The [SciJava Bill of Materials](parent-poms) claims that >600 component versions work together. SciJava's [pombast](https://github.com/scijava/pombast) tool tests that claim and generates the dashboards at [status.scijava.org](https://status.scijava.org/).
 
 ```mermaid
 ---
@@ -29,14 +29,14 @@ flowchart TD
 
 ## `pombast melt` (classpath alignment)
 
-`pombast melt` builds a synthetic project depending on all managed `pom-scijava` components at Java 21 (`[melt]` in `pombast.toml`).
+`pombast melt` builds a synthetic project depending on all managed `pom-scijava` components (`[melt]` in `pombast.toml`).
 
 - Verifies dependency alignment and rejects duplicate classes (split packages or unshaded vendored uber-JARs that cause non-deterministic `NoSuchMethodError` failures and break JPMS).
 - Unavoidable third-party overlaps (such as `jruby-core` and `jnr-ffi`) are allowlisted with explanatory comments in `pom-scijava/pom.xml` and `pombast.toml`.
 
 ## `pombast smelt` (binary and source compatibility)
 
-`pombast smelt` tests ~255 filtered components (`includes` and `excludes` globs in `pombast.toml`) against the candidate BOM:
+`pombast smelt` tests >250 filtered components (`includes` and `excludes` globs in `pombast.toml`) against the candidate BOM:
 
 1. Reads each component's `<scm>` URL and release `<tag>` from its published Maven POM and checks out that tag under `target/pombast/`.
 2. Uses `jgo` (`java-info`) to select the required JDK version for each component.
