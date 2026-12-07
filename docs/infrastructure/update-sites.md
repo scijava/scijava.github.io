@@ -36,7 +36,7 @@ flowchart TD
 - **Protocols:** Downloads use plain HTTPS. Uploads use Apache `mod_dav` (WebDAV, configured as `webdav:<username>` in **Help > Update...**, **Advanced Mode**) or SSH/SFTP, or headless CLI via `fiji --update upload-complete-site <site>`.
 - **WebDAV 10-minute lock gotcha:** Uploading locks `db.xml.gz` via WebDAV. If Fiji crashes mid-upload, the lock persists until server-side expiry (roughly 10 minutes). Wait for expiry rather than trying to clear locks manually.
 - **No blind CI auto-uploads:** Automatically uploading from `main` in CI historically broke update sites (including `Fiji`) and was reverted to controlled releases.
-- **Hosting versus catalog separation:** Space on `sites.imagej.net` is requested on the [Image.sc Forum](https://forum.image.sc/) and provisioned manually by maintainers. Because the Fiji Updater reads its catalog from `imagej/list-of-update-sites` rather than directory listings, private hosted sites and third-party mirrors work cleanly. Server inventories, configurations, and credentials stay private.
+- **Hosting versus catalog separation:** Space on `sites.imagej.net` is requested on the [Image.sc Forum](https://forum.image.sc/) and provisioned manually by maintainers. Because the Fiji Updater reads its catalog from `imagej/list-of-update-sites` rather than directory listings, private hosted sites and third-party mirrors work cleanly.
 
 ## `imagej/list-of-update-sites` governance and CI
 

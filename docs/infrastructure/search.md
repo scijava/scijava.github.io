@@ -42,8 +42,6 @@ Key paths in [uw-loci/search-image-sc](https://github.com/uw-loci/search-image-s
 - `client/src/app.js` and `client/rebuild.sh`: Builds client search bundles for each entry in `clients/`.
 - `server/reindex.sh`: Triggers manual server-side re-indexing.
 
-Server inventories, configurations, and credentials stay private.
-
 ## Maintaining `search.imagej.net` (`imagej/search`)
 
 [imagej/search](https://github.com/imagej/search) is a lightweight static frontend deployed via GitHub Pages. Update portal links, search targets, or styling via pull requests to that repository.

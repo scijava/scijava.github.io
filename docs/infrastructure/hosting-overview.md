@@ -7,8 +7,6 @@ description: High-level split between GitHub Pages sites, LOCI-hosted web servic
 
 SciJava and ImageJ web properties split across two hosting models: static sites deployed through **GitHub Pages**, and stateful or high-storage services hosted by **LOCI at the University of Wisconsin-Madison**.
 
-> **Privacy boundary:** This handbook covers public architecture, protocols, and workflows only. Server inventories, configurations, and credentials stay private.
-
 ```mermaid
 ---
 config:

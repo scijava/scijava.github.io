@@ -32,7 +32,7 @@ This site builds with **Zensical**, but content must stay portable to plain Comm
 
 ## Security and privacy boundary
 
-Never name private repositories or internal resources in this public repository, and never copy private operational data into it. Forbidden data includes private repository names, internal server or VM hostnames, IP addresses, hardware serial numbers, contact phone numbers, private spreadsheet URLs, Apache configs, `.htaccess` files, and credentials. Refer to private hosting procedures only in general terms (for example, "Server inventories, configurations, and credentials stay private.").
+Never name private repositories or internal resources in this public repository, and never copy private operational data into it. Forbidden data includes private repository names, internal server or VM hostnames, IP addresses, hardware serial numbers, contact phone numbers, private spreadsheet URLs, Apache configs, `.htaccess` files, and credentials. Refer to private hosting procedures only in general terms and only when actually relevant and needed.
 
 ## Static passthrough directories
 
