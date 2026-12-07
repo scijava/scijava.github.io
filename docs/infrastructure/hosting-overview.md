@@ -1,11 +1,11 @@
 ---
 title: Hosting Overview
-description: High-level split between GitHub Pages sites, UW-LOCI hosted web services, and public endpoint monitoring.
+description: High-level split between GitHub Pages sites, LOCI-hosted web services, and public endpoint monitoring.
 ---
 
 # Hosting overview
 
-SciJava and ImageJ web properties split across two hosting models: static sites deployed through **GitHub Pages**, and stateful or high-storage services hosted by **UW-LOCI**.
+SciJava and ImageJ web properties split across two hosting models: static sites deployed through **GitHub Pages**, and stateful or high-storage services hosted by **LOCI at the University of Wisconsin-Madison**.
 
 > **Privacy boundary:** This handbook covers public architecture, protocols, and workflows only. Server inventories, configurations, and credentials stay private.
 
@@ -22,7 +22,7 @@ config:
 flowchart TD
     GH["GitHub Pages (static)"] -->|"serves"| Static["`scijava.org, imagej.net
 status.scijava.org, search.imagej.net`"]
-    LOCI["`UW-LOCI hosting
+    LOCI["`LOCI hosting
 (Apache, Nexus, Typesense)`"] -->|"serves"| Dynamic["`maven.scijava.org, javadoc.scijava.org
 sites.imagej.net, search.image.sc`"]
     Static -->|"daily cram tests"| Tests["uw-loci/website-tests"]
@@ -37,10 +37,10 @@ sites.imagej.net, search.image.sc`"]
 | [status.scijava.org](https://status.scijava.org/) | `pombast` HTML and JSON (`scijava/pom-scijava` CI) | GitHub Pages | [BOM validation (pombast)](../libraries/pombast.md) |
 | [imagej.net](https://imagej.net/) | Jekyll and Liquid (`imagej/imagej.github.io`) | GitHub Pages | [ImageJ wiki](imagej-wiki.md) |
 | [search.imagej.net](https://search.imagej.net/) | Static portal (`imagej/search`) | GitHub Pages | [Search services](search.md) |
-| [maven.scijava.org](https://maven.scijava.org/) | Sonatype Nexus behind Apache | UW-LOCI | [Maven repositories](../libraries/maven-and-repos.md) |
-| [javadoc.scijava.org](https://javadoc.scijava.org/) | Versioned HTML built by `pombast javadoc` | UW-LOCI | [Hosted Javadoc](../libraries/javadoc.md) |
-| [sites.imagej.net](https://sites.imagej.net/) | Apache HTTPS and WebDAV file store | UW-LOCI | [ImageJ update sites](update-sites.md) |
-| `search.image.sc` | Typesense (`uw-loci/search-image-sc`) | UW-LOCI | [Search services](search.md) |
+| [maven.scijava.org](https://maven.scijava.org/) | Sonatype Nexus behind Apache | LOCI | [Maven repositories](../libraries/maven-and-repos.md) |
+| [javadoc.scijava.org](https://javadoc.scijava.org/) | Versioned HTML built by `pombast javadoc` | LOCI | [Hosted Javadoc](../libraries/javadoc.md) |
+| [sites.imagej.net](https://sites.imagej.net/) | Apache HTTPS and WebDAV file store | LOCI | [ImageJ update sites](update-sites.md) |
+| `search.image.sc` | Typesense (`uw-loci/search-image-sc`) | LOCI | [Search services](search.md) |
 
 ## Public endpoint monitoring
 

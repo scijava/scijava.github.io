@@ -45,6 +45,6 @@ Publishing to Maven Central is stricter than `maven.scijava.org` and is gated pe
 
 ## `maven.scijava.org` hosting overview
 
-`maven.scijava.org` runs Sonatype Nexus behind Apache, hosted by UW-LOCI. It stores SciJava releases, snapshots, and third-party artifacts not available on Maven Central, and exposes a unified `public` proxy group used by SciJava builds and `pombast`. Server inventories, configurations, and credentials stay private.
+`maven.scijava.org` runs Sonatype Nexus 3 Core behind Apache, hosted by LOCI. It stores SciJava releases, snapshots, and third-party artifacts not available on Maven Central, and exposes a unified `public` proxy group used by SciJava builds and `pombast`. Server inventories, configurations, and credentials stay private.
 
 For repository URLs and low-level Maven settings, see [scijava/pom-scijava-base](https://github.com/scijava/pom-scijava-base) and [scijava/pom-scijava](https://github.com/scijava/pom-scijava).

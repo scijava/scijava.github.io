@@ -28,7 +28,7 @@ flowchart LR
 | System | Repository | Runtime and audience |
 |---|---|---|
 | [search.imagej.net](https://search.imagej.net/) | [imagej/search](https://github.com/imagej/search) | Static GitHub Pages web portal querying ImageJ and SciJava documentation, GitHub code, and Javadocs. |
-| `search.image.sc` (`imagej.net` search) | [uw-loci/search-image-sc](https://github.com/uw-loci/search-image-sc) | UW-LOCI hosted **Typesense** backend (`search.image.sc:8108`) powering the InstantSearch.js search bar embedded in `imagej.net`. |
+| `search.image.sc` (`imagej.net` search) | [uw-loci/search-image-sc](https://github.com/uw-loci/search-image-sc) | LOCI hosted **Typesense** backend (`search.image.sc:8108`) powering the InstantSearch.js search bar embedded in `imagej.net`. |
 | In-app search bar | [scijava/scijava-search](https://github.com/scijava/scijava-search) | Java library (`org.scijava:scijava-search`) implementing `SearchService` and `Searcher` plugins inside desktop applications such as Fiji. |
 
 ## Maintaining `uw-loci/search-image-sc` (Typesense)
