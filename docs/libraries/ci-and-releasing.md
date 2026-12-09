@@ -41,7 +41,7 @@ See [scijava/scijava-scripts](https://github.com/scijava/scijava-scripts) and `r
 
 Running `release-version.sh [<version>]` performs these steps:
 
-1. **Pre-flight checks:** Verifies writable `origin`, valid SemVer bump (`valid-semver-bump.sh`), up-to-date latest `pom-scijava` release on Maven Central (when extending `pom-scijava`), clean working tree on the default branch matching `origin`, HTTPS POM URLs, and up-to-date license headers (`maven-license-plugin`).
+1. **Pre-flight checks:** Verifies writable `origin`, valid [SemVer](versioning.md) bump (`valid-semver-bump.sh`), up-to-date latest `pom-scijava` release on Maven Central (when extending `pom-scijava`), clean working tree on the default branch matching `origin`, HTTPS POM URLs, and up-to-date license headers (`maven-license-plugin`).
 2. **Prepare release:** Runs `mvn release:prepare -DpushChanges=false -Dresume=false -Pdeploy-to-scijava` with GPG skipped locally (`-Dgpg.skip=true`).
 3. **Clean history:** Squashes Maven's two prepare commits into one signed-off `"Bump to next development cycle"` commit and aborts if `release.properties` or `pom.xml.releaseBackup` leaked into it.
 4. **Handoff to CI:** Rewrites SSH `scm.url` to HTTPS inside `release.properties`, amends the release tag commit with `release.properties`, re-points the tag, and pushes `HEAD` and `<tag>` (unless `--skip-push` is passed).

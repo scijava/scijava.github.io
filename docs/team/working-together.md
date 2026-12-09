@@ -34,7 +34,7 @@ When you do need someone's attention, ask once. Batch related updates so a perso
 
 ## Issues are the public plan
 
-GitHub Issues track defects, feature requests, and planned work. They stay public so anyone can see what is known and what is coming. Filing an issue is cheap for others, since only people watching the repository see it.
+GitHub Issues track defects, feature requests, and planned work; see [Issues and milestones](issues-and-milestones.md). They stay public so anyone can see what is known and what is coming. Filing an issue is cheap for others, since only people watching the repository see it.
 
 Keep coordination between people on GitHub. Keep automated chatter off it. Agent reviews, hand-offs, and drafts happen off to the side. They reach GitHub only as commits, or as text a person has read and chosen to post.
 

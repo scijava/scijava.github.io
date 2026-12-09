@@ -12,10 +12,13 @@ nav = [
   { "Team" = [
     { "Philosophy" = "team/philosophy.md" },
     { "Working together" = "team/working-together.md" },
+    { "Issues and milestones" = "team/issues-and-milestones.md" },
   ] },
   { "Libraries" = [
+    { "Component architecture" = "libraries/architecture.md" },
     { "Maven repositories" = "libraries/maven-and-repos.md" },
     { "Parent POMs and BOM" = "libraries/parent-poms.md" },
+    { "Versioning" = "libraries/versioning.md" },
     { "CI and release scripts" = "libraries/ci-and-releasing.md" },
     { "Release lifecycle" = "libraries/lifecycle.md" },
     { "BOM validation (pombast)" = "libraries/pombast.md" },
