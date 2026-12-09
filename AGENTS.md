@@ -4,10 +4,12 @@ Follow these repository rules whenever editing files in `scijava/scijava.github.
 
 ## Purpose and audience
 
-- `scijava.org` is a succinct, diagram-first maintenance handbook for SciJava maintainers.
-- Community user guides and plugin-author tutorials belong on `imagej.net`. Do not duplicate content across both sites.
-- Policies and technical architecture here must hold across all or most of the SciJava software stack. Litmus test: is it more general than ImageJ? ImageJ- and Fiji-specific policies belong on `imagej.net`.
+- `scijava.org` is the home of the SciJava layer: what SciJava is, its components, and how the team builds, releases, and maintains them. Write for newcomers, developers using the libraries, contributors, and maintainers alike.
+- Policies and technical architecture here must hold across all or most of the SciJava software stack. Litmus test: is it more general than ImageJ? ImageJ- and Fiji-specific content belongs on `imagej.net`. ImageJ and Fiji may appear as examples, not as the subject.
+- User guides and plugin-author tutorials for each SciJava-based application belong with that application (for ImageJ and Fiji, on `imagej.net`). Do not duplicate content across sites. Link to the canonical page instead.
+- Pages about a tool say what it does, why it matters, and how to act on its output. How the tool works internally and how to run it belong in the tool's README.
 - Exhaustive CLI flag tables, POM property lists, and API docs belong in their owning code repositories and Javadoc. Link to them instead of copying them here.
+- Document current solutions. Mention previous ones only when they were widely known and used.
 
 ## Mandatory Markdown portability constraint
 
@@ -25,9 +27,10 @@ This site builds with **Zensical**, but content must stay portable to plain Comm
 
 ## Writing and diagram rules
 
-- Keep pages short and scannable (target roughly 80 to 150 lines per topic page).
+- Keep reference and workflow pages short and scannable (target roughly 80 to 150 lines per topic page).
+- Introductory pages (Home, component overviews) may use more prose. Explain what something is and why it matters before how it works.
 - Include one clean Mermaid diagram near the top of every architecture or workflow page. Prefer vertical (`flowchart TD`) layouts with short edge labels (1 to 3 words), consistent arrow direction (upstream artifact or source feeding downstream target), and concise single-line node names. Quote Mermaid node labels that contain parentheses, brackets, or punctuation.
-- Add Mermaid `click` links on architecture map nodes pointing to their handbook guide pages (or external repositories when no guide page exists yet) instead of duplicating the map in a separate links table.
+- Add Mermaid `click` links on architecture map nodes pointing to their guide pages on this site (or external repositories when no guide page exists yet) instead of duplicating the map in a separate links table.
 - Use short declarative sentences in active voice without filler, em dashes, or decorative emojis. Use "maintainer" consistently (avoid jargon such as "operator").
 - Name exact public repositories, scripts, flags, and URLs. Mark in-progress or unshipped work clearly so docs do not claim automation that is not live yet.
 

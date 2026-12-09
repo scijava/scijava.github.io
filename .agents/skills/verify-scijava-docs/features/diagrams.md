@@ -8,15 +8,15 @@ Mermaid diagrams render inline as crisp, clickable SVGs inside the article readi
 - `diagram-scale` keeps rendered diagram scale (`>= 0.72x`) and effective node font size (`>= 11.5px`) comfortable inside Zensical's ~688px desktop reading column.
 - `diagram-balance` avoids sprawling multi-subgraph layouts that leave empty quadrants (`< 5%` coverage) or wasted canvas (`< 45%` occupied coverage).
 - `diagram-routing` flags long cross-section pipes (`> 65%` of diagram span or `> 450px` with detour ratio `> 1.45x`) that indicate sections should be split into separate diagrams.
-- `diagram-links` verifies clickable `click` nodes exist inside the SVG and any relative handbook links resolve with HTTP 200.
+- `diagram-links` verifies clickable `click` nodes exist inside the SVG and any relative site links resolve with HTTP 200.
 - `diagram-centered` verifies every diagram narrower than the reading column is horizontally centered (`centerOffsetPx <= 8px`).
 - `diagram-visual-review` requires opening light and dark PNG screenshots with an image viewer to judge real human readability.
 
 ## How to get to it (user POV)
 
-- Open any handbook page containing a fenced `mermaid` diagram (starting with `/` for the ecosystem map) in a desktop browser (`1280px` width).
+- Open any page containing a fenced `mermaid` diagram (starting with `/` for the site map) in a desktop browser (`1280px` width).
 - Toggle between light (`default`) and dark (`slate`) palettes in the site header and confirm diagram contrast stays legible.
-- Click a diagram node to open its handbook guide page or linked repository.
+- Click a diagram node to open its guide page or linked repository.
 
 ## Driving it with verify_site.py
 

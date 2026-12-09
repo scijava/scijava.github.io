@@ -1,13 +1,14 @@
 # Contributing to scijava.org
 
-This repository holds succinct maintainer documentation for the SciJava ecosystem. Keep pages short, clear, and durable so future maintainers can understand core systems in minutes.
+This repository holds the SciJava website: an introduction to SciJava and its components, plus the team practices and build infrastructure behind them. Keep pages clear and durable, so newcomers can find their way in and maintainers can understand core systems in minutes.
 
 ## Audience and scope
 
-- **Put maintainer guides here.** Cover architecture, release engineering, BOM validation, high-level hosting concepts, and repository governance.
-- **Keep policies stack-wide.** Policies and technical architecture here must hold across all or most of the SciJava software stack. Ask: is it more general than ImageJ? ImageJ- and Fiji-specific policies belong on [imagej.net](https://imagej.net/).
-- **Keep community and plugin-author guides on [imagej.net](https://imagej.net/).** Do not copy prose across both sites. Link to the canonical page instead.
-- **Keep exhaustive reference in code repositories.** Link to repository READMEs, `--help` output, and Javadoc instead of duplicating flag lists or POM tables.
+- **Introduce SciJava and its components.** Explain what each part of the SciJava layer is for and how the parts fit together.
+- **Document team practices and build infrastructure.** Cover architecture, versioning, release engineering, BOM validation, and high-level hosting concepts.
+- **Keep content stack-wide.** Policies and technical architecture here must hold across all or most of the SciJava software stack. Ask: is it more general than ImageJ? ImageJ- and Fiji-specific content belongs on [imagej.net](https://imagej.net/).
+- **Keep application guides with their applications.** For ImageJ and Fiji user guides and plugin-author tutorials, that is [imagej.net](https://imagej.net/). Do not copy prose across sites. Link to the canonical page instead.
+- **Keep tool internals and exhaustive reference in code repositories.** Say what a tool does and how to act on its output. Link to repository READMEs, `--help` output, and Javadoc for how it works, flag lists, and POM tables.
 
 ## Security and privacy boundary
 
@@ -42,7 +43,7 @@ Standard GitHub Flavored Markdown tables, fenced code blocks, and fenced `mermai
 
 - Write short, direct sentences in active voice.
 - Open every architecture or workflow page with one simple Mermaid diagram. Prefer vertical (`flowchart TD`) layouts with concise single-line node labels, short edge labels, and clickable nodes (`click`) instead of duplicating diagrams as link tables.
-- Avoid long narrative prose dumps. Prefer concise bullets, tables, and diagrams over multi-paragraph explanations.
+- Avoid long narrative prose dumps. Prefer concise bullets, tables, and diagrams over multi-paragraph explanations. Introductory pages may use more prose where it helps a newcomer understand what something is and why it matters.
 - State exact public repository names, script names, commands, and URLs.
 
 ## Local checks before opening a pull request

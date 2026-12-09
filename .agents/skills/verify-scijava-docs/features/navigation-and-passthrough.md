@@ -1,6 +1,6 @@
 # Navigation, themes, and legacy passthroughs
 
-Maintainers browse handbook pages through the sidebar navigation, switch between light and dark themes, and rely on stable `CNAME` and legacy archive URLs (`roi-model/` and `scijava-common/scijava-common.html`) remaining live without appearing in the handbook navigation.
+Visitors browse pages through the sidebar navigation, switch between light and dark themes, and rely on stable `CNAME` and legacy archive URLs (`roi-model/` and `scijava-common/scijava-common.html`) remaining live without appearing in the site navigation.
 
 ## Sub-features
 
@@ -11,7 +11,7 @@ Maintainers browse handbook pages through the sidebar navigation, switch between
 
 ## How to get to it (user POV)
 
-- Browse `/` and verify the left sidebar lists only handbook sections.
+- Browse `/` and verify the left sidebar lists only site sections.
 - Click the header theme toggle icon until dark mode (`slate`) activates.
 - Visit `/roi-model/` and `/scijava-common/scijava-common.html` directly by URL.
 
