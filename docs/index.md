@@ -98,6 +98,7 @@ flowchart TD
 
 ## Handbook sections
 
+- **Team:** [Philosophy](team/philosophy.md) and [Working together](team/working-together.md).
 - **Libraries:** [Maven repositories](libraries/maven-and-repos.md), [Parent POMs and BOM](libraries/parent-poms.md), [CI and release scripts](libraries/ci-and-releasing.md), [Release lifecycle](libraries/lifecycle.md), [BOM validation (`pombast`)](libraries/pombast.md), and [Hosted Javadoc](libraries/javadoc.md).
 - **Infrastructure:** [Hosting overview](infrastructure/hosting-overview.md), [ImageJ update sites](infrastructure/update-sites.md), [ImageJ wiki (`imagej.net`)](infrastructure/imagej-wiki.md), and [Search services](infrastructure/search.md).
 - **Reference:** [Glossary](glossary.md) and [About SciJava](about/index.md).

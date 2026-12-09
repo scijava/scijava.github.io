@@ -9,6 +9,10 @@ extra_css = ["stylesheets/extra.css"]
 
 nav = [
   { "Home" = "index.md" },
+  { "Team" = [
+    { "Philosophy" = "team/philosophy.md" },
+    { "Working together" = "team/working-together.md" },
+  ] },
   { "Libraries" = [
     { "Maven repositories" = "libraries/maven-and-repos.md" },
     { "Parent POMs and BOM" = "libraries/parent-poms.md" },
