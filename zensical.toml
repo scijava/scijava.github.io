@@ -9,26 +9,31 @@ extra_css = ["stylesheets/extra.css"]
 
 nav = [
   { "Home" = "index.md" },
+  { "Components" = [
+    "components/index.md",
+    { "SciJava Common" = "components/scijava-common.md" },
+    { "Software stack" = "components/stack.md" },
+  ] },
   { "Team" = [
     { "Philosophy" = "team/philosophy.md" },
     { "Working together" = "team/working-together.md" },
     { "Issues and milestones" = "team/issues-and-milestones.md" },
   ] },
-  { "Libraries" = [
-    { "Component architecture" = "libraries/architecture.md" },
-    { "Maven repositories" = "libraries/maven-and-repos.md" },
-    { "Parent POMs and BOM" = "libraries/parent-poms.md" },
-    { "Versioning" = "libraries/versioning.md" },
-    { "CI and release scripts" = "libraries/ci-and-releasing.md" },
-    { "Release lifecycle" = "libraries/lifecycle.md" },
-    { "BOM validation (pombast)" = "libraries/pombast.md" },
-    { "Hosted Javadoc" = "libraries/javadoc.md" },
+  { "Build and release" = [
+    { "Maven repositories" = "build/maven-and-repos.md" },
+    { "Parent POMs and BOM" = "build/parent-poms.md" },
+    { "Versioning" = "build/versioning.md" },
+    { "Reproducible builds" = "build/reproducible-builds.md" },
+    { "CI and release scripts" = "build/ci-and-releasing.md" },
+    { "Release lifecycle" = "build/lifecycle.md" },
+    { "BOM validation (pombast)" = "build/pombast.md" },
+    { "Hosted Javadoc" = "build/javadoc.md" },
+    { "Services and hosting" = "build/hosting.md" },
   ] },
-  { "Infrastructure" = [
-    { "Hosting overview" = "infrastructure/hosting-overview.md" },
+  { "Reference" = [
+    { "Glossary" = "glossary.md" },
+    { "About" = "about/index.md" },
   ] },
-  { "Glossary" = "glossary.md" },
-  { "About" = "about/index.md" },
 ]
 
 [project.theme]

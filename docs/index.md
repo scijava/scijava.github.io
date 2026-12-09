@@ -1,19 +1,51 @@
 ---
-title: SciJava Maintenance Documentation
-description: Succinct technical handbook for maintaining the SciJava software stack, its Maven builds, BOM, and shared infrastructure.
+title: SciJava
+description: SciJava is a collaboration of scientific software projects, and the foundational Java libraries and build infrastructure they share.
 ---
 
-# SciJava maintenance documentation
+# SciJava
 
-This site is the maintainer handbook for the SciJava software stack and the shared infrastructure maintained by the SciJava team.
+SciJava is a collaboration of scientific software projects that cooperate and reuse code instead of each building their own foundations. It is also the software they share: general-purpose Java libraries for building extensible scientific applications, and the build and release infrastructure behind hundreds of components.
+
+## Why SciJava exists
+
+Scientific applications need many of the same things. Users want to extend them with plugins, automate them with scripts, and run them with or without a user interface. Scientists need results they can reproduce years later. Developers need many independently released components to keep working together.
+
+SciJava solves these problems once, in libraries that are not specific to any one application or even to images. Projects with separate funding and governance build on the same foundation, so a fix or feature in one benefits all of them. See [About](about/index.md) for how the collaboration began.
+
+## What is in it
+
+- **[SciJava Common](components/scijava-common.md):** a plugin framework and application container. Plugins are discovered automatically, and any behavior can be replaced by a plugin.
+- **[Extensions and user interfaces](components/index.md):** tables, search, plots, I/O, and a Swing user interface, all built as plugins.
+- **[Scripting](components/index.md#scripting):** script language plugins and the Script Editor. A script declares typed parameters and runs anywhere a command can.
+- **[SciJava Ops](https://ops.scijava.org/):** a framework for writing algorithms once and calling them from anywhere.
+- **[scyjava](https://github.com/scijava/scyjava):** access to Java libraries from Python.
+- **[Build and release infrastructure](build/parent-poms.md):** parent POMs, a Bill of Materials of compatible versions, release scripts, compatibility testing, and hosted Javadoc.
+
+See [Components](components/index.md) for the full picture.
+
+## Who builds on SciJava
+
+SciJava is the foundation of a [software stack](components/stack.md) of libraries, applications, and tools:
+
+- **Applications:** [Fiji](https://fiji.sc/), the flagship, and [ImageJ2](https://imagej.net/software/imagej2), which it extends. [KNIME Image Processing](https://github.com/knime-ip) builds on SciJava and ImgLib2 without ImageJ.
+- **Libraries:** [ImgLib2](https://imglib2.net/) for N-dimensional image data, and [SCIFIO](https://scif.io/) for scientific image I/O.
+- **Tools:** [BigDataViewer](https://github.com/bigdataviewer), [TrakEM2](https://github.com/trakem2), [TrackMate](https://github.com/trackmate-sc), [MoBIE](https://github.com/mobie), and many lab-maintained plugins.
+- **Python bridges:** [PyImageJ](https://py.imagej.net/), built on scyjava.
 
 > **Note:** Each SciJava-based application keeps its own user and developer guides. For ImageJ and Fiji, see [imagej.net](https://imagej.net/).
 
-## Ecosystem map
+## Where to start
 
-Click any node to open its handbook guide.
+- **Use the libraries in a Java project:** inherit from the [`pom-scijava` parent POM](build/parent-poms.md), then depend on the [components](components/index.md) you need, without declaring their versions.
+- **Use Java libraries from Python:** start with [scyjava](https://github.com/scijava/scyjava).
+- **Extend an application:** write plugins for it. For ImageJ and Fiji, see [Developing ImageJ](https://imagej.net/develop/).
+- **Contribute:** read the [Philosophy](team/philosophy.md) and how we work [together](team/working-together.md), then find an [issue](team/issues-and-milestones.md) or ask on the [forum](https://forum.image.sc/).
+- **Maintain components:** follow a change from commit to release in the [release lifecycle](build/lifecycle.md).
 
-### Build, release, and BOM
+## How components are built and released
+
+Every component in the stack shares the same build and release path. Click a node to open its page.
 
 ```mermaid
 ---
@@ -34,26 +66,11 @@ Maven Central`"]
     BOM -->|"pombast"| Javadoc["javadoc.scijava.org"]
     BOM -->|"pombast"| Status["status.scijava.org"]
 
-    click Repos "libraries/lifecycle/" "Development and release lifecycle"
-    click Scripts "libraries/ci-and-releasing/" "CI and release scripts"
-    click Base "libraries/parent-poms/" "Parent POMs and the SciJava BOM"
-    click Maven "libraries/maven-and-repos/" "Maven repositories and deployment"
-    click BOM "libraries/parent-poms/" "Parent POMs and the SciJava BOM"
-    click Javadoc "libraries/javadoc/" "Hosted Javadoc (javadoc.scijava.org)"
-    click Status "libraries/pombast/" "BOM validation with pombast"
+    click Repos "build/lifecycle/" "Development and release lifecycle"
+    click Scripts "build/ci-and-releasing/" "CI and release scripts"
+    click Base "build/parent-poms/" "Parent POMs and the SciJava BOM"
+    click Maven "build/maven-and-repos/" "Maven repositories and deployment"
+    click BOM "build/parent-poms/" "Parent POMs and the SciJava BOM"
+    click Javadoc "build/javadoc/" "Hosted Javadoc (javadoc.scijava.org)"
+    click Status "build/pombast/" "BOM validation with pombast"
 ```
-
-### SciJava-based software
-
-Applications built on SciJava, such as [Fiji](https://fiji.sc/), maintain their own documentation and distribution infrastructure. See [Component architecture](libraries/architecture.md) for how they fit into the stack.
-
-### Global verification testing
-
-[uw-loci/website-tests](https://github.com/uw-loci/website-tests) runs daily public cram tests monitoring live endpoints across the services above (`maven.scijava.org`, `javadoc.scijava.org`, and `status.scijava.org`), along with related ImageJ services.
-
-## Handbook sections
-
-- **Team:** [Philosophy](team/philosophy.md), [Working together](team/working-together.md), and [Issues and milestones](team/issues-and-milestones.md).
-- **Libraries:** [Component architecture](libraries/architecture.md), [Maven repositories](libraries/maven-and-repos.md), [Parent POMs and BOM](libraries/parent-poms.md), [Versioning](libraries/versioning.md), [CI and release scripts](libraries/ci-and-releasing.md), [Release lifecycle](libraries/lifecycle.md), [BOM validation (`pombast`)](libraries/pombast.md), and [Hosted Javadoc](libraries/javadoc.md).
-- **Infrastructure:** [Hosting overview](infrastructure/hosting-overview.md).
-- **Reference:** [Glossary](glossary.md) and [About SciJava](about/index.md).

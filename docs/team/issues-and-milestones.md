@@ -46,7 +46,7 @@ Discuss implementation details on the pull request, not the issue.
 
 - Short-term active development uses milestones named `m1`, `m2`, and so on. They have no due date, never close, and contain only open issues.
 - When an issue is closed, move it to the milestone matching the release that contains the fix.
-- Planned breaking changes go in milestones named for the [SemVer](../libraries/versioning.md) version that will carry them.
+- Planned breaking changes go in milestones named for the [SemVer](../build/versioning.md) version that will carry them.
 - Every repository has an `unscheduled` milestone for issues the maintainers cannot make time for.
 
 **Issues:**

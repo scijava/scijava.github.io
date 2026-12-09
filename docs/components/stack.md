@@ -1,11 +1,11 @@
 ---
-title: Component architecture
-description: How the SciJava software stack is divided into organizations, repositories, and Maven components, and why its builds are reproducible.
+title: Software stack
+description: How the SciJava software stack is divided into organizations, repositories, and Maven components.
 ---
 
-# Component architecture
+# Software stack
 
-The SciJava software stack is a collection of small, independently versioned components. They are grouped into GitHub organizations by layer and held together by one [Bill of Materials](parent-poms.md).
+The SciJava software stack is a collection of small, independently versioned components. They are grouped into GitHub organizations by layer and held together by one [Bill of Materials](../build/parent-poms.md).
 
 ```mermaid
 ---
@@ -79,10 +79,10 @@ Each component lives in its own Git repository with a single-module Maven build,
 
 **Why:**
 
-- Independent [versioning](versioning.md) enables [release early, release often](../team/philosophy.md#release-early-release-often).
+- Independent [versioning](../build/versioning.md) enables [release early, release often](../team/philosophy.md#release-early-release-often).
 - Developers build only the components they care about. Maven fetches the rest.
 - Each component keeps its own code, issues, pull requests, and docs.
-- A uniform structure keeps shared tooling, such as [`scijava-scripts`](ci-and-releasing.md), simple.
+- A uniform structure keeps shared tooling, such as [`scijava-scripts`](../build/ci-and-releasing.md), simple.
 
 **Costs:**
 
@@ -94,27 +94,8 @@ Rule of thumb: multi-module repositories suit "big bang" software that is versio
 
 ## Design principles
 
+These principles apply across the stack. See [Components](index.md) for the SciJava-layer libraries that embody them.
+
 - **Modularity:** Libraries separate concerns so that developers depend only on what they need, not the whole stack.
 - **UI independence:** Core libraries do not depend on `java.awt` or `javax.swing`. Any user interface can be built on top without changing library code.
-- **Extensibility:** [scijava-common](https://github.com/scijava/scijava-common) provides a strongly typed plugin framework, and its own core functionality is built from plugins. An annotation processor indexes plugins at compile time into `META-INF/json/org.scijava.plugin.Plugin`, so plugins are discovered at runtime without loading their classes.
-
-## Reproducible builds
-
-A build is **reproducible** if anyone can regenerate the exact same software from its source code. Science depends on this: other researchers must be able to rerun an analysis with the same software and inspect the methods that produced a result.
-
-SciJava components declare **release versions only** for every dependency, plugin, and parent POM. Never `SNAPSHOT`, `LATEST`, or version ranges. Code that builds today should build the same way years from now. [`pom-scijava-base`](parent-poms.md#what-pom-scijava-base-configures-and-enforces) enforces this.
-
-This also keeps `main` always ready to release, makes `git bisect` reliable, and helps new developers, because things work out of the box.
-
-### Snapshot couplings during development
-
-To develop several components in parallel, a topic branch may temporarily depend on a snapshot by overriding a version property:
-
-```xml
-<properties>
-  <scijava-common.version>LATEST</scijava-common.version>
-  <enforcer.skip>true</enforcer.skip> <!-- ONLY while depending on a SNAPSHOT -->
-</properties>
-```
-
-Rewrite such commits before merging, so every commit on `main` builds reproducibly. See the [release lifecycle](lifecycle.md#phase-1-in-development-topic-branch).
+- **Extensibility:** [SciJava Common](scijava-common.md) provides a strongly typed plugin framework, and its own core functionality is built from plugins. An annotation processor indexes plugins at compile time into `META-INF/json/org.scijava.plugin.Plugin`, so plugins are discovered at runtime without loading their classes.

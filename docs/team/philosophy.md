@@ -5,7 +5,7 @@ description: The biases that guide how SciJava projects are developed, released,
 
 # Philosophy
 
-SciJava projects follow a set of biases learned over decades of development. They explain why the rest of this handbook looks the way it does. [Working together](working-together.md) turns them into day-to-day practice.
+SciJava projects follow a set of biases learned over decades of development. They explain why the rest of this site looks the way it does. [Working together](working-together.md) turns them into day-to-day practice.
 
 ## Open source, open process
 
@@ -23,29 +23,29 @@ We want people not only to solve their problem, but to learn how to solve the ne
 
 ## Extensibility
 
-The SciJava [plugin framework](../libraries/architecture.md#design-principles) lets anyone extend the system, including with new types of plugins. Applications built on it are platforms, not closed products. New capability should arrive as plugins and components that others can build on in turn.
+The SciJava [plugin framework](../components/stack.md#design-principles) lets anyone extend the system, including with new types of plugins. Applications built on it are platforms, not closed products. New capability should arrive as plugins and components that others can build on in turn.
 
 ## Interoperability
 
-SciJava extends Java's "write once, run anywhere" in new directions. Algorithms, I/O, and commands written once should work across the [applications and bridges](../about/index.md#ecosystem-consumers) that consume SciJava, from desktop Fiji to Python.
+SciJava extends Java's "write once, run anywhere" in new directions. Algorithms, I/O, and commands written once should work across the [applications and bridges](../index.md#who-builds-on-scijava) that consume SciJava, from desktop Fiji to Python.
 
 ## Compatibility
 
-Backward compatibility is a core goal. Downstream code, plugins, and scripts must keep working with new versions. Mature components follow [Semantic Versioning](../libraries/versioning.md) and break public API only with a major version bump.
+Backward compatibility is a core goal. Downstream code, plugins, and scripts must keep working with new versions. Mature components follow [Semantic Versioning](../build/versioning.md) and break public API only with a major version bump.
 
 ## Release early, release often
 
 Following [Boyd's Law of Iteration](https://blog.codinghorror.com/boyds-law-of-iteration/), speed of iteration beats quality of iteration. That does not mean we ignore quality. It means more releases, guided by user feedback, move a project forward faster than careful but rare ones.
 
-- Each component is [versioned](../libraries/versioning.md) and released independently, from a `main` branch that is always release-ready. See the [release lifecycle](../libraries/lifecycle.md).
+- Each component is [versioned](../build/versioning.md) and released independently, from a `main` branch that is always release-ready. See the [release lifecycle](../build/lifecycle.md).
 - A release takes minutes, so bug fixes reach users quickly.
-- The [BOM](../libraries/parent-poms.md) declares which component versions work together, and [`pombast`](../libraries/pombast.md) checks that they do.
+- The [BOM](../build/parent-poms.md) declares which component versions work together, and [`pombast`](../build/pombast.md) checks that they do.
 
 The alternative is a "big bang" release with one version number for the whole stack. It communicates compatibility clearly, but releases are slower and fixes wait longer.
 
 ## Convention over configuration
 
-Modularity brings complexity. Sensible defaults keep it manageable. Every component uses the same build tool ([Maven](../libraries/maven-and-repos.md)), the same [parent POM](../libraries/parent-poms.md), and the same [CI and release scripts](../libraries/ci-and-releasing.md). A maintainer who knows one repository can work in any of them.
+Modularity brings complexity. Sensible defaults keep it manageable. Every component uses the same build tool ([Maven](../build/maven-and-repos.md)), the same [parent POM](../build/parent-poms.md), and the same [CI and release scripts](../build/ci-and-releasing.md). A maintainer who knows one repository can work in any of them.
 
 ## Less is more
 

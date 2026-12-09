@@ -1,9 +1,9 @@
 ---
-title: Hosting Overview
+title: Services and Hosting
 description: High-level split between GitHub Pages sites, LOCI-hosted web services, and public endpoint monitoring.
 ---
 
-# Hosting overview
+# Services and hosting
 
 SciJava web services split across two hosting models: static sites deployed through **GitHub Pages**, and stateful or high-storage services hosted by **LOCI at the University of Wisconsin-Madison**.
 
@@ -29,9 +29,9 @@ flowchart TD
 | Service | Backing technology | Hosting model | Maintenance guide |
 |---|---|---|---|
 | [scijava.org](https://scijava.org/) | Zensical (`scijava/scijava.github.io`) | GitHub Pages | This repository |
-| [status.scijava.org](https://status.scijava.org/) | `pombast` HTML and JSON (`scijava/pom-scijava` CI) | GitHub Pages | [BOM validation (pombast)](../libraries/pombast.md) |
-| [maven.scijava.org](https://maven.scijava.org/) | Sonatype Nexus behind Apache | LOCI | [Maven repositories](../libraries/maven-and-repos.md) |
-| [javadoc.scijava.org](https://javadoc.scijava.org/) | Versioned HTML built by `pombast javadoc` | LOCI | [Hosted Javadoc](../libraries/javadoc.md) |
+| [status.scijava.org](https://status.scijava.org/) | `pombast` HTML and JSON (`scijava/pom-scijava` CI) | GitHub Pages | [BOM validation (pombast)](pombast.md) |
+| [maven.scijava.org](https://maven.scijava.org/) | Sonatype Nexus behind Apache | LOCI | [Maven repositories](maven-and-repos.md) |
+| [javadoc.scijava.org](https://javadoc.scijava.org/) | Versioned HTML built by `pombast javadoc` | LOCI | [Hosted Javadoc](javadoc.md) |
 
 ## Public endpoint monitoring
 
