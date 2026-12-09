@@ -6,6 +6,7 @@ Follow these repository rules whenever editing files in `scijava/scijava.github.
 
 - `scijava.org` is a succinct, diagram-first maintenance handbook for SciJava maintainers.
 - Community user guides and plugin-author tutorials belong on `imagej.net`. Do not duplicate content across both sites.
+- Policies and technical architecture here must hold across all or most of the SciJava software stack. Litmus test: is it more general than ImageJ? ImageJ- and Fiji-specific policies belong on `imagej.net`.
 - Exhaustive CLI flag tables, POM property lists, and API docs belong in their owning code repositories and Javadoc. Link to them instead of copying them here.
 
 ## Mandatory Markdown portability constraint

@@ -23,7 +23,7 @@ We want people not only to solve their problem, but to learn how to solve the ne
 
 ## Extensibility
 
-The SciJava [plugin framework](https://github.com/scijava/scijava-common) lets anyone extend the system, including with new types of plugins. Applications built on it are platforms, not closed products. New capability should arrive as plugins and components that others can build on in turn.
+The SciJava [plugin framework](../libraries/architecture.md#design-principles) lets anyone extend the system, including with new types of plugins. Applications built on it are platforms, not closed products. New capability should arrive as plugins and components that others can build on in turn.
 
 ## Interoperability
 
@@ -31,13 +31,13 @@ SciJava extends Java's "write once, run anywhere" in new directions. Algorithms,
 
 ## Compatibility
 
-Backward compatibility is a core goal. Existing plugins, macros, and scripts must keep working with new versions. Mature components follow [Semantic Versioning](https://semver.org/) and break public API only with a major version bump. The [ImageJ legacy layer](https://imagej.net/libs/imagej-legacy) exists so that decades of ImageJ 1.x plugins keep running.
+Backward compatibility is a core goal. Downstream code, plugins, and scripts must keep working with new versions. Mature components follow [Semantic Versioning](../libraries/versioning.md) and break public API only with a major version bump.
 
 ## Release early, release often
 
 Following [Boyd's Law of Iteration](https://blog.codinghorror.com/boyds-law-of-iteration/), speed of iteration beats quality of iteration. That does not mean we ignore quality. It means more releases, guided by user feedback, move a project forward faster than careful but rare ones.
 
-- Each component is versioned and released independently, from a `main` branch that is always release-ready. See the [release lifecycle](../libraries/lifecycle.md).
+- Each component is [versioned](../libraries/versioning.md) and released independently, from a `main` branch that is always release-ready. See the [release lifecycle](../libraries/lifecycle.md).
 - A release takes minutes, so bug fixes reach users quickly.
 - The [BOM](../libraries/parent-poms.md) declares which component versions work together, and [`pombast`](../libraries/pombast.md) checks that they do.
 
@@ -53,4 +53,4 @@ Every line of code, document, and process is something to maintain. We favor the
 
 ## Why Java?
 
-Java runs the same compiled code on Windows, macOS, and Linux, performs comparably to native code, and is easy to profile and debug. Every program doubles as a library. Above all, Java makes ImageJ accessible to the scientists who extend it. See also LOCI's [Why Java?](https://uw-loci.github.io/why-java) page.
+Java runs the same compiled code on Windows, macOS, and Linux, performs comparably to native code, and is easy to profile and debug. Every program doubles as a library. Above all, Java makes the stack accessible to the scientists who extend it. See also LOCI's [Why Java?](https://uw-loci.github.io/why-java) page.

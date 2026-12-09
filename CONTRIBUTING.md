@@ -5,6 +5,7 @@ This repository holds succinct maintainer documentation for the SciJava ecosyste
 ## Audience and scope
 
 - **Put maintainer guides here.** Cover architecture, release engineering, BOM validation, high-level hosting concepts, and repository governance.
+- **Keep policies stack-wide.** Policies and technical architecture here must hold across all or most of the SciJava software stack. Ask: is it more general than ImageJ? ImageJ- and Fiji-specific policies belong on [imagej.net](https://imagej.net/).
 - **Keep community and plugin-author guides on [imagej.net](https://imagej.net/).** Do not copy prose across both sites. Link to the canonical page instead.
 - **Keep exhaustive reference in code repositories.** Link to repository READMEs, `--help` output, and Javadoc instead of duplicating flag lists or POM tables.
 
