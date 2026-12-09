@@ -43,7 +43,7 @@ The stack and the [component collection](#scijava-component-collection) overlap 
 
 ## Smelt
 
-A `pombast smelt` compatibility suite that checks out each managed component's released Git tag, injects the candidate BOM `<dependencyManagement>`, and runs both `binary-test` (bytecode compatibility) and `source-build` (compile and test compatibility). See [BOM validation with `pombast`](build/pombast.md).
+A `pombast smelt` compatibility suite that checks out each managed component's released Git tag, forces the candidate BOM's versions onto it, and checks both binary compatibility (released classes against new dependencies) and source compatibility (rebuild and test). See [BOM validation with `pombast`](build/pombast.md).
 
 ## SNAPSHOT
 

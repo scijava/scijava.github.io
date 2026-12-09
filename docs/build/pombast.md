@@ -1,11 +1,11 @@
 ---
 title: BOM Validation with pombast
-description: How pombast verifies pom-scijava via melt and smelt, drives status.scijava.org, and aggregates POM team roles.
+description: What pombast checks about pom-scijava, when it runs, and how maintainers act on status.scijava.org.
 ---
 
 # BOM validation with `pombast`
 
-The [SciJava Bill of Materials](parent-poms) claims that >600 component versions work together. SciJava's [pombast](https://github.com/scijava/pombast) tool tests that claim and generates the dashboards at [status.scijava.org](https://status.scijava.org/).
+The [SciJava Bill of Materials](parent-poms.md) claims that hundreds of component versions work together. [pombast](https://github.com/scijava/pombast) tests that claim and generates the dashboards at [status.scijava.org](https://status.scijava.org/).
 
 ```mermaid
 ---
@@ -27,54 +27,36 @@ flowchart TD
     Report -->|"HTML + JSON"| Status
 ```
 
-## `pombast melt` (classpath alignment)
+This page covers what `pombast` checks and how to act on its results. For how it works and how to run it, see the [pombast README](https://github.com/scijava/pombast#readme).
 
-`pombast melt` builds a synthetic project depending on all managed `pom-scijava` components (`[melt]` in `pombast.toml`).
+## What `pombast melt` catches
 
-- Verifies dependency alignment and rejects duplicate classes (split packages or unshaded vendored uber-JARs that cause non-deterministic `NoSuchMethodError` failures and break JPMS).
-- Unavoidable third-party overlaps (such as `jruby-core` and `jnr-ffi`) are allowlisted with explanatory comments in `pom-scijava/pom.xml` and `pombast.toml`.
+`pombast melt` puts every managed component on one classpath and rejects **duplicate classes** and **snapshot dependencies**. Duplicate classes, from split packages or unshaded uber-JARs, cause failures such as `NoSuchMethodError` that depend on classpath order, and they break the Java module system. Unavoidable third-party overlaps are allowlisted, with a comment explaining each, in `pom-scijava`.
 
-## `pombast smelt` (binary and source compatibility)
+## What `pombast smelt` catches
 
-`pombast smelt` tests >250 filtered components (`includes` and `excludes` globs in `pombast.toml`) against the candidate BOM:
+`pombast smelt` checks out the released tag of each managed component selected in `pombast.toml` (those that follow SciJava practices), forces the candidate BOM's versions onto it, and runs two checks:
 
-1. Reads each component's `<scm>` URL and release `<tag>` from its published Maven POM and checks out that tag under `target/pombast/`.
-2. Uses `jgo` (`java-info`) to select the required JDK version for each component.
-3. Rewrites each checkout's `pom.xml` by hardcoding direct dependency versions and injecting the candidate BOM's `<dependencyManagement>` block, leaving `<parent>` intact so projects that do not extend `pom-scijava` still test cleanly.
-4. Runs two checks per component, saving logs under `target/pombast/`:
-    - **`binary-test`:** Unpacks the released JAR into `target/classes`, compiles and runs unit tests against BOM versions, and catches runtime bytecode breakages (`NoSuchMethodError`, `NoSuchFieldError`).
-    - **`source-build`:** Cleans `target/`, recompiles main and test sources from scratch against BOM versions, and runs tests to catch compile-time breakages (such as overload ambiguity).
+- **Binary compatibility:** runs the component's tests against its *released* classes. This catches runtime breakage, such as `NoSuchMethodError`, that a downstream user would hit without recompiling.
+- **Source compatibility:** rebuilds the component from source and runs its tests. This catches compile-time breakage, such as ambiguous overloads.
 
-Per-component overrides live in `pombast.toml` with comments: `skip-tests` for hardware-only suites unavailable on CI (such as OpenCL tests) and `[remove-tests]` for slow remote or known flaky tests. Local runs may still fail on native system dependencies (such as `libblosc1` for `n5-blosc`) that CI installs in `.github/setup-build.sh`.
+Exceptions, such as tests that need hardware unavailable on CI or are known to be flaky, live in `pom-scijava`'s [`pombast.toml`](https://github.com/scijava/pom-scijava/blob/master/pombast.toml), each with a comment explaining why.
 
-> **Open verification note:** Whether `pombast smelt` pins *unmanaged* transitive dependency versions resolved during `melt` is still under verification by maintainers.
+## When it runs
 
-## CI workflows and `status.scijava.org` triage
+GitHub Actions workflows in [`scijava/pom-scijava`](https://github.com/scijava/pom-scijava) run `pombast`:
 
-Three GitHub Actions workflows in `scijava/pom-scijava` drive verification and publishing:
+- **`build.yml`** runs `melt` and `smelt` on pushes to `master`, on pull requests, and weekly. On `master`, it publishes the `smelt` results to status.scijava.org.
+- **`status.yml`** runs daily, and after each `master` build. It regenerates the status table, CI badges, and Team tab.
 
-- **`build.yml`** (push to `master`, PRs, and weekly Sunday schedule): Runs `ci-build.sh` and `bin/check.sh` (`melt` and `smelt`), and on `master` pushes publishes `target/pombast/smelt.json` to `scijava/status.scijava.org` `gh-pages`.
-- **`status.yml`** (daily at 05:00 UTC and after `build` completes on `master`): Runs `bin/report.sh` (`pombast status`, `pombast badges`, `pombast team`) and publishes `index.html`, `badges.json`, `team.html`, and `team.json` to `status.scijava.org`.
-- **`release.yml`** (version tags): Runs `ci-build.sh` to publish `pom-scijava` releases.
+So when a pull request bumps a component version in the BOM, every component affected by the bump is rebuilt and tested before the pull request merges.
 
-Key triage features on `status.scijava.org`:
+## Triage on `status.scijava.org`
 
-- **`Should` column:** Flags `cut` (unreleased commits on `main`) and `bump` (newer Maven release available within the Java 21 BOM ceiling).
-- **Vetting (`last-vetted`):** Timestamps in `pombast.toml` suppress noise for intentionally pinned major lines or non-functional commits. Stale `last-vetted` entries render in red bold italic so maintainers can prune them.
-- **Authenticated badges (`pombast badges`):** Queries the GitHub API with authentication and encodes sort keys (`1` passing, `2` failing, `3` none). Repositories still using legacy split workflows (`build-main.yml`/`build-pr.yml`) need migration to unified `build.yml` or an override in `pombast.toml`.
+The [status table](https://status.scijava.org/) shows, for each managed component, what the BOM manages, what is released, and what a maintainer should do next:
 
-## `pombast team` and POM `<role>` semantics
+- **Cut:** the component has unreleased changes on its main branch. A [maintainer](../team/roles.md) should cut a release.
+- **Bump:** a newer release exists than the BOM manages. Update `pom-scijava`, and `smelt` will test the change.
+- **Vetting:** if the unreleased changes are not worth a release, or a component is pinned to an older version on purpose, record a `last-vetted` timestamp for it in `pombast.toml`. The component stops asking for action until it changes again.
 
-`pombast team` reads `<developers>` and `<contributors>` `<role>` tags from released Maven POMs (validated by [`pom-scijava-base`](parent-poms.md) Enforcer rules) and maps open GitHub issues and PRs onto the Team tab on `status.scijava.org`. Roles describe best-effort responsibilities without strict SLAs:
-
-| POM `<role>` | Responsibility | Dashboard metric |
-|---|---|---|
-| `founder`, `contributor` | Recognition only | None |
-| `developer` | New features | `enhancement` issues |
-| `debugger` | Bug fixes | `bug` issues |
-| `reviewer` | Pull request reviews | Open PRs |
-| `support` | Community forum and GitHub triage | Open issues |
-| `maintainer` | Merging PRs and cutting releases | Open PRs and pending releases |
-| `lead` | Release schedule and scope decisions | None |
-
-For CLI options and configuration keys, see [scijava/pombast](https://github.com/scijava/pombast) and [scijava/pom-scijava/pombast.toml](https://github.com/scijava/pom-scijava/blob/master/pombast.toml).
+The [Team tab](https://status.scijava.org/team) groups the same information by person, using the [roles](../team/roles.md) each component declares.

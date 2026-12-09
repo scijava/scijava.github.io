@@ -43,7 +43,7 @@ Verified against `pom-scijava-base:22.0.0`:
     - `requireMavenVersion`, `requireJavaVersion`, and `requirePluginVersions`.
     - `banDuplicateClasses` (with `${allowedDuplicateClasses}` allowlist) to catch split packages and unshaded uber-JARs.
     - `enforceBytecodeVersion` ensuring no compile/runtime dependency requires a newer JDK than `${scijava.jvm.version}`.
-    - `requireDeveloperRoles` and `requireContributorRoles` enforcing the seven valid SciJava `<role>` values.
+    - `requireDeveloperRoles` and `requireContributorRoles` enforcing the seven valid SciJava [team roles](../team/roles.md).
     - `RequireElements` requiring core POM metadata (`name`, `description`, `url`, `inceptionYear`, `organization`, `licenses`, `developers`, `contributors`, `mailingLists`, `scm`, `issueManagement`, `ciManagement`, and license properties).
     - `RequireReproducibleBuilds` rejecting `SNAPSHOT` dependencies across core SciJava groupIds.
 

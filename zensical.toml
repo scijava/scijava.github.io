@@ -17,6 +17,7 @@ nav = [
   { "Team" = [
     { "Philosophy" = "team/philosophy.md" },
     { "Working together" = "team/working-together.md" },
+    { "Roles" = "team/roles.md" },
     { "Issues and milestones" = "team/issues-and-milestones.md" },
   ] },
   { "Build and release" = [
