@@ -48,7 +48,10 @@ flowchart TD
 
 - A **component** is one library or plugin: in Maven terms, one artifact, usually a JAR.
 - A **project** is one component or a collection of related components.
-- The **SciJava software stack** is every component managed by the `pom-scijava` BOM, across all the organizations below.
+- The **SciJava software stack** is the layered software built on SciJava foundations and development practices, from core libraries to applications and the tools built on them. It is what the diagram above shows.
+- The **SciJava component collection** is the set of artifacts whose versions the `pom-scijava` BOM manages.
+
+The two overlap but differ. See the [glossary](../glossary.md#scijava-software-stack).
 
 ## Organizations
 

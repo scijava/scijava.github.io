@@ -66,6 +66,6 @@ Inside `pom-scijava`, every managed artifact defines a version property named `<
 - **Temporary pins:** If a component needs a newly released dependency before `pom-scijava` bumps it, override that single version property locally, then delete the pin when updating the `pom-scijava` parent version.
 - **Platform profiles:** OS-specific artifacts (such as JavaFX) use Maven profile activation; `jgo` implements the same profile resolution and can emulate target OSes.
 - **Java ceiling:** Keep BOM version bumps compatible with the current ecosystem ceiling (Java 21 in `pombast.toml` `[melt]`). Do not bump to Java 25-only releases yet.
-- **Why join the BOM:** Managed artifacts receive automated binary and source compatibility testing ([BOM validation with `pombast`](pombast.md)) and immutable hosted API docs ([Hosted Javadoc](javadoc.md)). Unmanaged artifacts can break silently when shared dependencies evolve.
+- **Why join the BOM:** Managed SciJava-based components receive automated binary and source compatibility testing ([BOM validation with `pombast`](pombast.md)) and immutable hosted API docs ([Hosted Javadoc](javadoc.md)). Unmanaged artifacts can break silently when shared dependencies evolve.
 
 For exhaustive property tables and empty-field override syntax, see the [scijava/pom-scijava-base](https://github.com/scijava/pom-scijava-base) and [scijava/pom-scijava](https://github.com/scijava/pom-scijava) repositories.
