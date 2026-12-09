@@ -21,7 +21,7 @@ flowchart TD
     P1["1. In development (topic branch)"] -->|"merge to main"| P2["2. On main (no SNAPSHOTs)"]
     P2 -->|"release-version.sh + CI"| P3["3. Released (Maven repo)"]
     P3 -->|"version bump PR"| P4["4. Managed (pom-scijava BOM)"]
-    P4 -->|"consumer hand-off"| P5["5. Distributed (Fiji, jgo, Maven)"]
+    P4 -->|"consumer hand-off"| P5["5. Distributed (Maven, jgo, apps)"]
 ```
 
 ## Phase 1. In development (topic branch)
@@ -57,9 +57,11 @@ Downstream consumers pull immutable release artifacts from Maven rather than unv
 
 - **Maven and Gradle projects** consume the released version or inherit it from `pom-scijava`.
 - **Python and launcher tools** (`jgo`, `scyjava`, PyImageJ) resolve Maven coordinates directly.
-- **ImageJ update sites** fetch CI-built release JARs from Maven before uploading to [`sites.imagej.net`](../infrastructure/update-sites.md):
+- **Application distributions** assemble CI-built release JARs from Maven rather than from local builds:
     - Run `mvn dependency:get -Dartifact=<groupId>:<artifactId>:<version>` inside a repository whose POM declares `maven.scijava.org`.
     - Or run `jgo add <coords>` followed by `jgo sync` to populate `.jgo/jars` and `.jgo/modules`.
-    - Or run `mvn -Dscijava.app.directory=/path/to/Fiji.app` to invoke the `populate-app` goal of `scijava-maven-plugin` during `install` (copies JARs into `jars/` and ImageJ1 plugins into `plugins/`).
+    - Or run `mvn -Dscijava.app.directory=/path/to/app` to invoke the `populate-app` goal of `scijava-maven-plugin` during `install`, copying the component and its dependencies into the application directory.
 
 > **JPMS gotcha with `jgo`:** `jgo` heuristically splits dependencies between `jars/` (classpath) and `modules/` (module path), which can break older non-modularized JARs. Pass `jgo --classpath-only` to force classpath loading.
+
+> **See also:** Fiji builds a further distribution layer on top of these Maven releases: [update sites](https://imagej.net/update-sites/), delivered by the Fiji Updater. Maintainers of that layer should read [Update Site Infrastructure](https://imagej.net/update-sites/infrastructure).

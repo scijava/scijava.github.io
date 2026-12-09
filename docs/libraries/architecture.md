@@ -18,18 +18,30 @@ config:
     padding: 10
 ---
 flowchart TD
-    SJ["scijava (org.scijava)"] -->|"used by"| IJ["imagej (net.imagej)"]
-    IL["imglib (net.imglib2)"] -->|"used by"| IJ
+    subgraph Core["Foundations"]
+        direction LR
+        SJ["scijava (org.scijava)"]
+        IL["imglib (net.imglib2)"]
+    end
+    Core -->|"used by"| IJ["imagej (net.imagej)"]
+    Core -->|"used by"| KN["knime-ip"]
     IJ -->|"used by"| SF["scifio (io.scif)"]
-    IJ -->|"used by"| FJ["fiji (sc.fiji)"]
-    SF -->|"used by"| FJ
-    FJ -->|"used by"| DS["Downstream organizations"]
+    SF -->|"used by"| FJ["fiji (sc.fiji)"]
+    FJ --> BDV["bigdataviewer"]
+    FJ --> TK["trakem2"]
+    FJ --> TM["trackmate-sc"]
+    FJ --> MB["mobie"]
 
     click SJ "https://github.com/scijava" "scijava on GitHub"
     click IL "https://github.com/imglib" "imglib on GitHub"
     click IJ "https://github.com/imagej" "imagej on GitHub"
     click SF "https://github.com/scifio" "scifio on GitHub"
     click FJ "https://github.com/fiji" "fiji on GitHub"
+    click KN "https://github.com/knime-ip" "KNIME Image Processing on GitHub"
+    click BDV "https://github.com/bigdataviewer" "BigDataViewer on GitHub"
+    click TK "https://github.com/trakem2" "TrakEM2 on GitHub"
+    click TM "https://github.com/trackmate-sc" "TrackMate on GitHub"
+    click MB "https://github.com/mobie" "MoBIE on GitHub"
 ```
 
 ## Terms
@@ -52,7 +64,11 @@ Each organization holds one layer: a core library plus its extensions, developed
 
 **Litmus test for the `scijava` organization:** a component belongs there if it is more general than ImageJ. Nearly everything in it is more general than images. The one exception is `scijava-ops-image`, which builds SciJava Ops on ImgLib2.
 
-Other organizations extend the stack, such as [bigdataviewer](https://github.com/bigdataviewer) and [trakem2](https://github.com/trakem2) (both `sc.fiji`), and many labs maintain their own organizations of components built on SciJava.
+## SciJava-based software
+
+Many applications and tools build on the stack. Fiji is the flagship, but not the only one: [KNIME Image Processing](https://github.com/knime-ip) builds on SciJava and ImgLib2 without ImageJ. Some Fiji-based tools are large enough to have their own GitHub organizations, such as [BigDataViewer](https://github.com/bigdataviewer), [TrakEM2](https://github.com/trakem2), [TrackMate](https://github.com/trackmate-sc), and [MoBIE](https://github.com/mobie). Many labs also maintain organizations of components built on SciJava.
+
+The diagram above includes SciJava-based projects that have their own GitHub organization and follow the SciJava development process.
 
 ## One repository per component
 
@@ -69,7 +85,7 @@ Each component lives in its own Git repository with a single-module Maven build,
 
 - A change across components needs a separate commit or pull request in each.
 - An issue affecting several components must be filed and cross-referenced in each tracker.
-- Code is harder to find. Use [search.imagej.net](../infrastructure/search.md) for cross-repository code search.
+- Code is harder to find. Use [search.imagej.net](https://search.imagej.net/) for cross-repository code search.
 
 Rule of thumb: multi-module repositories suit "big bang" software that is versioned in lockstep. Separate repositories suit independent, frequent releases.
 

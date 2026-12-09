@@ -29,7 +29,7 @@ flowchart TD
 
 | Audience | Needs | How |
 |---|---|---|
-| Users | To see what is already reported | Search open issues, across repositories at [search.imagej.net](../infrastructure/search.md). |
+| Users | To see what is already reported | Search open issues, across repositories at [search.imagej.net](https://search.imagej.net/). |
 | Users | To follow issues they care about | Subscribe to individual issues. |
 | Users | To see what a release fixed | Browse the issues in that release's milestone. |
 | Developers | To track their own tasks | Filter by assignee. |

@@ -21,8 +21,8 @@ Core SciJava libraries (`scijava-common`, `pom-scijava`, `scijava-ops`, `scyjava
 
 ## Where documentation lives
 
-- **Maintainer handbook ([scijava.org](https://scijava.org/)):** Release engineering, parent POMs, `pombast`, hosted Javadoc, update site architecture, and repository governance.
-- **Community wiki ([imagej.net](https://imagej.net/)):** User guides, plugin development tutorials, and community project pages.
+- **Maintainer handbook ([scijava.org](https://scijava.org/)):** Release engineering, parent POMs, `pombast`, hosted Javadoc, and team practices that apply across the SciJava software stack.
+- **Application documentation:** Each SciJava-based application documents itself. For example, [imagej.net](https://imagej.net/) covers ImageJ and Fiji user guides, plugin development tutorials, and ImageJ-specific infrastructure such as update sites.
 - **Code and API reference:** Exhaustive CLI flags, POM properties, and API docs live in each [GitHub repository](https://github.com/scijava) and on [javadoc.scijava.org](https://javadoc.scijava.org/).
 
 ## Community channels

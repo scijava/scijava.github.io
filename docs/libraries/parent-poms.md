@@ -20,7 +20,7 @@ config:
 flowchart TD
     Base["pom-scijava-base (plugins & rules)"] -->|"parent POM"| BOM["pom-scijava (BOM, ~620 versions)"]
     BOM -->|"parent POM"| Comp["Component pom.xml"]
-    Comp -->|"bundled dependency"| App["fiji/fiji (application assembly)"]
+    Comp -->|"bundled dependency"| App["Applications (e.g., Fiji)"]
 ```
 
 ## `pom-scijava-base` compared with `pom-scijava`
@@ -38,7 +38,7 @@ Verified against `pom-scijava-base:22.0.0`:
 
 - **Build defaults:** `<defaultGoal>install</defaultGoal>`, `<scijava.jvm.version>11</scijava.jvm.version>`, `<scijava.mvn.version>3.6.3</scijava.mvn.version>`, UTF-8 encoding, automatic `-sources.jar` and `-tests.jar` generation, and JAR manifest entries (`Automatic-Module-Name`, `Implementation-Build`, `Implementation-Date`).
 - **Javadoc config:** Allocates `1024m` max memory and configures a single JDK `<link>` (`${scijava.javadoc.url.java}`) to avoid rate-limiting and slow builds from hundreds of external links.
-- **App population:** Binds `scijava-maven-plugin:populate-app` to `install`, activating when `-Dscijava.app.directory=/path/to/Fiji.app` is passed.
+- **App population:** Binds `scijava-maven-plugin:populate-app` to `install`, activating when `-Dscijava.app.directory=/path/to/app` is passed.
 - **Enforcer rules (`maven-enforcer-plugin`):**
     - `requireMavenVersion`, `requireJavaVersion`, and `requirePluginVersions`.
     - `banDuplicateClasses` (with `${allowedDuplicateClasses}` allowlist) to catch split packages and unshaded uber-JARs.

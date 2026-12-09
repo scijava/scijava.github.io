@@ -5,7 +5,7 @@ description: High-level split between GitHub Pages sites, LOCI-hosted web servic
 
 # Hosting overview
 
-SciJava and ImageJ web properties split across two hosting models: static sites deployed through **GitHub Pages**, and stateful or high-storage services hosted by **LOCI at the University of Wisconsin-Madison**.
+SciJava web services split across two hosting models: static sites deployed through **GitHub Pages**, and stateful or high-storage services hosted by **LOCI at the University of Wisconsin-Madison**.
 
 ```mermaid
 ---
@@ -18,11 +18,8 @@ config:
     padding: 10
 ---
 flowchart TD
-    GH["GitHub Pages (static)"] -->|"serves"| Static["`scijava.org, imagej.net
-status.scijava.org, search.imagej.net`"]
-    LOCI["`LOCI hosting
-(Apache, Nexus, Typesense)`"] -->|"serves"| Dynamic["`maven.scijava.org, javadoc.scijava.org
-sites.imagej.net, search.image.sc`"]
+    GH["GitHub Pages (static)"] -->|"serves"| Static["scijava.org, status.scijava.org"]
+    LOCI["LOCI hosting (Apache, Nexus)"] -->|"serves"| Dynamic["maven.scijava.org, javadoc.scijava.org"]
     Static -->|"daily cram tests"| Tests["uw-loci/website-tests"]
     Dynamic -->|"daily cram tests"| Tests
 ```
@@ -33,13 +30,11 @@ sites.imagej.net, search.image.sc`"]
 |---|---|---|---|
 | [scijava.org](https://scijava.org/) | Zensical (`scijava/scijava.github.io`) | GitHub Pages | This repository |
 | [status.scijava.org](https://status.scijava.org/) | `pombast` HTML and JSON (`scijava/pom-scijava` CI) | GitHub Pages | [BOM validation (pombast)](../libraries/pombast.md) |
-| [imagej.net](https://imagej.net/) | Jekyll and Liquid (`imagej/imagej.github.io`) | GitHub Pages | [ImageJ wiki](imagej-wiki.md) |
-| [search.imagej.net](https://search.imagej.net/) | Static portal (`imagej/search`) | GitHub Pages | [Search services](search.md) |
 | [maven.scijava.org](https://maven.scijava.org/) | Sonatype Nexus behind Apache | LOCI | [Maven repositories](../libraries/maven-and-repos.md) |
 | [javadoc.scijava.org](https://javadoc.scijava.org/) | Versioned HTML built by `pombast javadoc` | LOCI | [Hosted Javadoc](../libraries/javadoc.md) |
-| [sites.imagej.net](https://sites.imagej.net/) | Apache HTTPS and WebDAV file store | LOCI | [ImageJ update sites](update-sites.md) |
-| `search.image.sc` | Typesense (`uw-loci/search-image-sc`) | LOCI | [Search services](search.md) |
 
 ## Public endpoint monitoring
 
 [uw-loci/website-tests](https://github.com/uw-loci/website-tests) runs daily GitHub Actions cram tests against public endpoints, redirects, and APIs across the services above so maintainers catch outages or broken redirects without needing shell access.
+
+> **See also:** ImageJ-specific services use the same two hosting models: `imagej.net` on GitHub Pages, and `sites.imagej.net` and the wiki's search backend at LOCI. See [Wiki Infrastructure](https://imagej.net/editing/infrastructure) and [Update Site Infrastructure](https://imagej.net/update-sites/infrastructure).

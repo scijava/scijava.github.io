@@ -26,9 +26,6 @@ nav = [
   ] },
   { "Infrastructure" = [
     { "Hosting overview" = "infrastructure/hosting-overview.md" },
-    { "ImageJ update sites" = "infrastructure/update-sites.md" },
-    { "ImageJ wiki (imagej.net)" = "infrastructure/imagej-wiki.md" },
-    { "Search services" = "infrastructure/search.md" },
   ] },
   { "Glossary" = "glossary.md" },
   { "About" = "about/index.md" },
