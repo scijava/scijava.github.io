@@ -13,9 +13,7 @@ SciJava began during the [2011 Fiji Hackathon in Dresden](https://imagej.net/new
 
 ## The SciJava pledge
 
-Projects that joined the SciJava pledge agree to work together, reuse code, and synergize wherever possible. They include [ImageJ](https://imagej.net/), [Fiji](https://fiji.sc/), [CellProfiler](https://cellprofiler.org/), [Icy](https://icy.bioimageanalysis.org/), [KNIME](https://www.knime.com/), [Micro-Manager](https://micro-manager.org/), [OMERO](https://www.openmicroscopy.org/omero/), [Bio-Formats](https://www.openmicroscopy.org/bio-formats/), [Virtual Cell](https://vcell.org/), [scenery](https://github.com/scenerygraphics/scenery), [Alida](https://alida.informatik.uni-halle.de/), and [MiToBo](https://mitobo.informatik.uni-halle.de/).
-
-Not every pledged project builds on SciJava libraries. The pledge is about cooperation. For the software built on SciJava, see [Who builds on SciJava](../index.md#who-builds-on-scijava).
+Projects that join the SciJava pledge agree to work together, reuse code, and synergize wherever possible. Not every pledged project builds on SciJava libraries: the pledge is about cooperation. See [the SciJava pledge](../index.md#the-scijava-pledge) on the home page for the participating projects.
 
 ## Where documentation lives
 

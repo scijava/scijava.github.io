@@ -13,3 +13,18 @@ div.mermaid {
     margin-top: 0.4rem;
   }
 }
+
+/* Project icons, as on the home page: any image under assets/icons/. */
+.md-typeset img[src*="assets/icons/"] {
+  width: 1.6em;
+  height: 1.6em;
+  margin-right: 0.35em;
+  vertical-align: middle;
+}
+
+/* Icons replace the bullet; wrapped lines hang past the icon. */
+.md-typeset li:has(> img[src*="assets/icons/"]:first-child) {
+  list-style: none;
+  padding-left: 1.95em;
+  text-indent: -1.95em;
+}

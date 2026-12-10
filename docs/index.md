@@ -28,12 +28,39 @@ See [Components](components/index.md) for the full picture.
 
 SciJava is the foundation of a [software stack](components/stack.md) of libraries, applications, and tools:
 
-- **Applications:** [Fiji](https://fiji.sc/), the flagship, and [ImageJ2](https://imagej.net/software/imagej2), which it extends. [KNIME Image Processing](https://github.com/knime-ip) builds on SciJava and ImgLib2 without ImageJ.
-- **Libraries:** [ImgLib2](https://imglib2.net/) for N-dimensional image data, and [SCIFIO](https://scif.io/) for scientific image I/O.
-- **Tools:** [BigDataViewer](https://github.com/bigdataviewer), [TrakEM2](https://github.com/trakem2), [TrackMate](https://github.com/trackmate-sc), [MoBIE](https://github.com/mobie), and many lab-maintained plugins.
-- **Python bridges:** [PyImageJ](https://py.imagej.net/), built on scyjava.
+- **Libraries:**
+    - ![](assets/icons/scijava.png) [SciJava](https://github.com/scijava), core libraries with functionality shared across applications and libraries
+    - ![](assets/icons/imglib2.png) [ImgLib2](https://imglib2.net/imglib2/), a general-purpose, multidimensional image and data processing library
+    - ![](assets/icons/scifio.png) [SCIFIO](https://scif.io/), an extensible library for scientific image format input and output
+- **Applications:**
+    - ![](assets/icons/fiji.png) [Fiji](https://fiji.sc/), an application and platform for multidimensional scientific image analysis, built around its [ImageJ2](https://imagej.net/software/imagej2) core
+    - ![](assets/icons/knime.png) [KNIME Image Processing](https://github.com/knime-ip), nodes for [KNIME Analytics Platform](https://www.knime.com/knime-analytics-platform), built on SciJava and ImgLib2
+- **Tools,** a few of many lab-maintained plugins:
+    - ![](assets/icons/bigdataviewer.png) [BigDataViewer](https://imglib2.net/bdv/), a re-slicing browser for terabyte-sized multi-view image sequences
+    - ![](assets/icons/trakem2.png) [TrakEM2](https://imagej.net/plugins/trakem2), a Fiji plugin for morphological data mining, three-dimensional modeling, and image stitching, registration, editing, and annotation
+    - ![](assets/icons/trackmate.png) [TrackMate](https://imagej.net/plugins/trackmate), a Fiji plugin for tracking structures like cells
+    - ![](assets/icons/mobie.png) [MoBIE](https://github.com/mobie), a Fiji plugin for exploring and sharing big multi-modal images and associated tabular data
+- **Python packages:**
+    - ![](assets/icons/pyimagej.png) [PyImageJ](https://py.imagej.net/), access to all SciJava functionality from Python, built on the [scyjava](https://github.com/scijava/scyjava) library
 
-> **Note:** Each SciJava-based application keeps its own user and developer guides. For ImageJ and Fiji, see [imagej.net](https://imagej.net/).
+Each SciJava-based application keeps its own user and developer guides, as linked above.
+
+## The SciJava pledge
+
+SciJava is also a promise between projects. Projects that join the SciJava pledge agree to work together, reuse code, and synergize wherever possible, whether or not they build on SciJava libraries. Beyond the software stack above, they include:
+
+- ![](assets/icons/ome.png) The [Open Microscopy Environment](https://www.openmicroscopy.org/) (OME), with:
+    - ![](assets/icons/bio-formats.png) [Bio-Formats](https://www.openmicroscopy.org/bio-formats/), a library for reading and writing life sciences image file formats
+    - ![](assets/icons/omero.png) [OMERO](https://www.openmicroscopy.org/omero/), a server and clients for managing, viewing, and analyzing image data
+- ![](assets/icons/cellprofiler.png) [CellProfiler](https://cellprofiler.org/), software for measuring and analyzing cell images
+- ![](assets/icons/icy.png) [Icy](https://icy.bioimageanalysis.org/), an open community platform for bioimage informatics
+- ![](assets/icons/imagej.png) [ImageJ](https://imagej.net/software/imagej/), the original public-domain image processing program
+- ![](assets/icons/micro-manager.png) [Micro-Manager](https://micro-manager.org/), software for controlling microscopes
+- ![](assets/icons/vcell.png) [Virtual Cell](https://vcell.org/), a platform for modeling and simulating cell biology
+- ![](assets/icons/scenery.png) [scenery](https://github.com/scenerygraphics/scenery), a framework for 3D and virtual reality visualization
+- ![](assets/icons/alida.png) [Alida](https://imagej.net/software/alida) and ![](assets/icons/mitobo.png) [MiToBo](https://imagej.net/plugins/mitobo), a library for data analysis applications and a microscope image analysis toolbox built on it
+
+Bio-Formats and the OMERO Java libraries are not built on SciJava, but the [SciJava BOM](build/parent-poms.md) manages their versions. That makes them part of the [SciJava component collection](glossary.md#scijava-component-collection): software in the stack builds against one consistent set of their releases.
 
 ## Where to start
 
