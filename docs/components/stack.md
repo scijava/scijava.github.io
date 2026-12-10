@@ -51,11 +51,11 @@ flowchart TD
 - The **SciJava software stack** is the layered software built on SciJava foundations and development practices, from core libraries to applications and the tools built on them. It is what the diagram above shows.
 - The **SciJava component collection** is the set of artifacts whose versions the `pom-scijava` BOM manages.
 
-The two overlap but differ. See the [glossary](../glossary.md#scijava-software-stack).
+The **SciJava software stack** and **SciJava component collection** overlap but differ; see the [glossary](../glossary.md#scijava-software-stack).
 
 ## Organizations
 
-Each organization holds one layer: a core library plus its extensions, developed by its own team.
+Each organization holds one layer: a core library plus its extensions.
 
 | Organization | groupId | Scope |
 |---|---|---|
@@ -65,11 +65,11 @@ Each organization holds one layer: a core library plus its extensions, developed
 | [scifio](https://github.com/scifio) | `io.scif` | Scientific image I/O and file formats. |
 | [fiji](https://github.com/fiji) | `sc.fiji` | The Fiji distribution and its bundled plugins. |
 
-**Litmus test for the `scijava` organization:** a component belongs there if it is more general than ImageJ. Nearly everything in it is more general than images. The one exception is `scijava-ops-image`, which builds SciJava Ops on ImgLib2.
+**Litmus test for the `scijava` organization:** a component belongs there if it is more general than images. The one exception currently is `scijava-ops-image`, which builds SciJava Ops on ImgLib2.
 
 ## SciJava-based software
 
-Many applications and tools build on the stack. Fiji is the flagship, but not the only one: [KNIME Image Processing](https://github.com/knime-ip) builds on SciJava and ImgLib2 without ImageJ. Some Fiji-based tools are large enough to have their own GitHub organizations, such as [BigDataViewer](https://github.com/bigdataviewer), [TrakEM2](https://github.com/trakem2), [TrackMate](https://github.com/trackmate-sc), and [MoBIE](https://github.com/mobie). Many labs also maintain organizations of components built on SciJava.
+Many applications and tools build on the stack. Fiji is one major application, but not the only one: [KNIME Image Processing](https://github.com/knime-ip) builds on SciJava and ImgLib2 independenly of Fiji or ImageJ. Some Fiji-based tools are large enough to have their own GitHub organizations, such as [BigDataViewer](https://github.com/bigdataviewer), [TrakEM2](https://github.com/trakem2), [TrackMate](https://github.com/trackmate-sc), and [MoBIE](https://github.com/mobie). Many labs also maintain organizations of components built on SciJava.
 
 The diagram above includes SciJava-based projects that have their own GitHub organization and follow the SciJava development process.
 

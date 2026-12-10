@@ -38,7 +38,7 @@ Backward compatibility is a core goal. Downstream code, plugins, and scripts mus
 Following [Boyd's Law of Iteration](https://blog.codinghorror.com/boyds-law-of-iteration/), speed of iteration beats quality of iteration. That does not mean we ignore quality. It means more releases, guided by user feedback, move a project forward faster than careful but rare ones.
 
 - Each component is [versioned](../build/versioning.md) and released independently, from a `main` branch that is always release-ready. See the [release lifecycle](../build/lifecycle.md).
-- A release takes minutes, so bug fixes reach users quickly.
+- A release takes only minutes, so bug fixes reach users quickly.
 - The [BOM](../build/parent-poms.md) declares which component versions work together, and [`pombast`](../build/pombast.md) checks that they do.
 
 The alternative is a "big bang" release with one version number for the whole stack. It communicates compatibility clearly, but releases are slower and fixes wait longer.
