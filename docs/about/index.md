@@ -9,7 +9,7 @@ SciJava is a collaborative effort providing reusable Java software libraries and
 
 ## Origin
 
-SciJava began during the [2011 Fiji Hackathon in Dresden](https://imagej.net/news/2011-12-14-fiji-hackathon-in-dresden) as a shared foundation across independent scientific software projects. Participating projects carry separate funding and governance, yet cooperate on common libraries, modular plugin architecture, and interoperable tooling rather than duplicating core infrastructure.
+SciJava began during the [2011 Fiji Hackathon in Dresden](https://imagej.net/news/2011-12-14-fiji-hackathon-in-dresden) as a shared foundation across independent scientific software projects. Participating projects carry separate [funding](funding.md) and [governance](../team/governance.md), yet cooperate on common libraries, modular plugin architecture, and interoperable tooling rather than duplicating core infrastructure.
 
 ## The SciJava pledge
 

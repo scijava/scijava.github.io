@@ -68,4 +68,4 @@ By convention, the `<id>` is the person's GitHub username. [`pom-scijava-base`](
 
 [`pombast team`](../build/pombast.md) reads the roles from each managed component's released POM and matches them against open issues and pull requests on GitHub. The result is the [Team tab on status.scijava.org](https://status.scijava.org/team): for each person, the work waiting on the roles they hold.
 
-> **See also:** [imagej.net](https://imagej.net/contribute/governance) shows each component's team, with development and support status derived from it, on the component's page.
+> **See also:** [Governance](governance.md) for who leads each project. [imagej.net](https://imagej.net/contribute/governance#component-status) shows each component's team, with development and support status derived from it, on the component's page.

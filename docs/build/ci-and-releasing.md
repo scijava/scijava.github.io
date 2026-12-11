@@ -26,6 +26,33 @@ flowchart TD
     Build -->|"PR, fork, NO_DEPLOY"| Check["mvn install javadoc:javadoc"]
 ```
 
+## What CI does
+
+Every SciJava repository builds on [GitHub Actions](https://docs.github.com/en/actions) with one `.github/workflows/build.yml` workflow. On each push and pull request it:
+
+- **Builds and tests** the code, so new bugs surface early.
+- **Deploys `SNAPSHOT` builds** from `main` to `maven.scijava.org`, so downstream projects can test the latest code. See [Maven repositories](maven-and-repos.md).
+- **Deploys releases** from release tags to Maven Central or `maven.scijava.org`. See [Release lifecycle](lifecycle.md).
+
+> **Note:** SciJava projects used Jenkins from 2010 to 2019, then Travis CI (with AppVeyor for some Windows builds) until 2021, before moving to GitHub Actions.
+
+## Setting up CI for a repository
+
+1. Host the repository on GitHub, in an organization of the [software stack](../components/stack.md) or your own.
+2. Ask a SciJava maintainer on the [forum](https://forum.image.sc/) or in the [SciJava channel](https://imagesc.zulipchat.com/#narrow/channel/327237-SciJava) on Zulip to add the deployment secrets to your organization. Deploying to Maven Central also needs GPG signing secrets.
+3. With the secrets in place, run [`github-actionify.sh -f`](https://github.com/scijava/scijava-scripts/blob/main/github-actionify.sh) from a clean working copy of the repository. It adds the workflow and its helper scripts, and commits them.
+
+## Tests that need a display
+
+Tests that open windows fail on CI runners, which have no display. The better fix is a test that runs [headless](https://imagej.net/learn/headless). As a last resort, on a Linux runner, run the build inside a virtual display by changing the build step of `build.yml`:
+
+```yaml
+- name: Install xvfb
+  run: sudo apt-get install xvfb
+- name: Execute the build
+  run: xvfb-run --auto-servernum .github/build.sh
+```
+
 ## Core scripts
 
 | Script | Where it runs | What it does |

@@ -16,11 +16,14 @@ nav = [
   ] },
   { "Team" = [
     { "Philosophy" = "team/philosophy.md" },
+    { "Open source" = "team/open-source.md" },
+    { "Governance" = "team/governance.md" },
     { "Working together" = "team/working-together.md" },
     { "Roles" = "team/roles.md" },
     { "Issues and milestones" = "team/issues-and-milestones.md" },
   ] },
   { "Build and release" = [
+    { "Maven" = "build/maven.md" },
     { "Maven repositories" = "build/maven-and-repos.md" },
     { "Parent POMs and BOM" = "build/parent-poms.md" },
     { "Versioning" = "build/versioning.md" },
@@ -35,6 +38,7 @@ nav = [
   { "Reference" = [
     { "Glossary" = "glossary.md" },
     { "About" = "about/index.md" },
+    { "Funding" = "about/funding.md" },
   ] },
 ]
 
