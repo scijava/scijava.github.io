@@ -46,6 +46,8 @@ Running `release-version.sh [<version>]` performs these steps:
 3. **Clean history:** Squashes Maven's two prepare commits into one signed-off `"Bump to next development cycle"` commit and aborts if `release.properties` or `pom.xml.releaseBackup` leaked into it.
 4. **Handoff to CI:** Rewrites SSH `scm.url` to HTTPS inside `release.properties`, amends the release tag commit with `release.properties`, re-points the tag, and pushes `HEAD` and `<tag>` (unless `--skip-push` is passed).
 
+In a multi-module repository, `release-version.sh` releases one module from its directory, or several modules in sequence from the root. See [Multi-module releases](multi-module.md).
+
 ## What `ci-build.sh` runs in GitHub Actions
 
 Modern SciJava repositories use a single unified `.github/workflows/build.yml` workflow (replacing the obsolete split `build-main.yml` and `build-pr.yml` setup).

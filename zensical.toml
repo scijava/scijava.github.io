@@ -27,6 +27,7 @@ nav = [
     { "Reproducible builds" = "build/reproducible-builds.md" },
     { "CI and release scripts" = "build/ci-and-releasing.md" },
     { "Release lifecycle" = "build/lifecycle.md" },
+    { "Multi-module releases" = "build/multi-module.md" },
     { "BOM validation (pombast)" = "build/pombast.md" },
     { "Hosted Javadoc" = "build/javadoc.md" },
     { "Services and hosting" = "build/hosting.md" },

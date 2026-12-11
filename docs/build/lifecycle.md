@@ -43,6 +43,8 @@ SciJava follows a release-early, release-often model where any maintainer can cu
 
 Run `release-version.sh` from a clean `main` checkout to tag an immutable commit and hand deployment off to GitHub Actions; see [CI and release scripts](ci-and-releasing.md). CI builds and publishes the release artifacts to Maven Central or `maven.scijava.org` according to `<releaseProfiles>` in [Parent POMs and BOM](parent-poms.md#release-profiles).
 
+Repositories with several individually versioned modules release each module separately; see [Multi-module releases](multi-module.md).
+
 ## Phase 4. Managed in `pom-scijava`
 
 Bump the component's `<artifactId>.version` property in [scijava/pom-scijava](https://github.com/scijava/pom-scijava) via pull request (or direct push for trivial single bumps).

@@ -75,7 +75,7 @@ The diagram above includes SciJava-based projects that have their own GitHub org
 
 ## One repository per component
 
-Each component lives in its own Git repository with a single-module Maven build, and is versioned and released on its own.
+Each component lives in its own Git repository with a single-module Maven build, and is versioned and released on its own. A few repositories, such as [scijava/scijava](https://github.com/scijava/scijava) and [scijava/scripting](https://github.com/scijava/scripting), group related components as modules of one Maven build. Each module there still has its own version and releases; see [Multi-module releases](../build/multi-module.md).
 
 **Why:**
 
@@ -90,7 +90,7 @@ Each component lives in its own Git repository with a single-module Maven build,
 - An issue affecting several components must be filed and cross-referenced in each tracker.
 - Code is harder to find. Use [search.imagej.net](https://search.imagej.net/) for cross-repository code search.
 
-Rule of thumb: multi-module repositories suit "big bang" software that is versioned in lockstep. Separate repositories suit independent, frequent releases.
+Rule of thumb: separate repositories suit components with independent users and frequent releases. A multi-module repository suits a family of tightly coupled components that often change together, even when each keeps its own version.
 
 ## Design principles
 
