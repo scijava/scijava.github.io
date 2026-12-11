@@ -5,21 +5,21 @@ description: The biases that guide how SciJava projects are developed, released,
 
 # Philosophy
 
-SciJava projects follow a set of biases learned over decades of development. They explain why the rest of this site looks the way it does. [Working together](working-together.md) turns them into day-to-day practice.
+SciJava projects are developed according to certain biases, which we describe here. This philosophy has evolved over a very long development history, reflecting many lessons learned over a course of decades.
 
 ## Open source, open process
 
-SciJava is an open source *project* with an open development *process*, not just an open source *product*. Public money funds much of the work, so we keep it transparent: public [source repositories](https://github.com/scijava), public [issue trackers](working-together.md#issues-are-the-public-plan), public [discussion channels](../about/index.md#community-channels), and a [community-editable wiki](https://imagej.net/editing). We like [doing it in public](https://blog.codinghorror.com/how-to-stop-sucking-and-be-awesome-instead/).
+SciJava is an open source *project* with an open development *process*, not just an open source *product*. Public money funds much of the work, so we keep it transparent: public [source repositories](https://github.com/scijava), public [issue trackers](working-together.md#issues-are-the-public-plan), public [discussion channels](../about/index.md#community-channels), and community-editable documentation (e.g. this website for SciJava itself, and the [ImageJ wiki](https://imagej.net/editing) for Fiji/ImageJ). As you can see, we like [doing it in public](https://blog.codinghorror.com/how-to-stop-sucking-and-be-awesome-instead/)!
 
 ## Attention is the scarcest resource
 
-Working in public does not mean broadcasting everything. Every notification, comment, and request interrupts someone, and interruptions add up fast across a community this size. We keep our work visible to anyone who goes looking, and we interrupt people only when it is worth their time. See [Asking for attention](working-together.md#asking-for-attention).
+Working in public does not mean broadcasting everything. Every notification, comment, and request interrupts someone. Therefore, we keep our work visible to anyone who goes looking, but interrupt people only when it is worth their time. See [Asking for attention](working-together.md#asking-for-attention).
 
 ## Independent learning
 
 > Tell me and I forget. Teach me and I remember. Involve me and I learn. (Xunzi)
 
-We want people not only to solve their problem, but to learn how to solve the next one. Answers on public channels often start with "What have you tried?" or a request for a [minimal reproducible example](https://imagej.net/discuss/bugs#bug-reporting-best-practices). A good rule of thumb for askers is to put as much effort into the question as they expect in the reply. Responders encourage that, cordially. A good answer includes a solution, how it was found, and how to adapt it.
+We want people not only to solve their problem, but to learn how to solve the next one. Answers on public channels often start with "What have you tried?" or a request for a [minimal reproducible example](https://stackoverflow.com/help/minimal-reproducible-example). A good rule of thumb for askers is to put as much effort into the question as they expect in the reply. Responders encourage that, cordially. A good answer includes a solution, how it was found, and how to adapt it.
 
 ## Extensibility
 
