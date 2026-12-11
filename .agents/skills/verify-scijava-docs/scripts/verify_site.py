@@ -5,7 +5,7 @@ Builds or inspects the generated site/ output in an isolated ephemeral HTTP
 server using headless Chromium (system Chrome, Edge, or Playwright Chromium),
 runs quantitative Mermaid diagram readability checks, captures light and dark
 screenshots for visual review, and exercises search, navigation, theme toggle,
-and legacy static passthrough URLs.
+and static passthrough URLs.
 """
 
 from __future__ import annotations
@@ -31,7 +31,10 @@ from typing import Any, Iterator
 
 ROOT = Path(__file__).resolve().parents[4]
 SITE_DIR = ROOT / "site"
-PASSTHROUGH_DIRS = {"roi-model", "scijava-common", "assets"}
+sys.path.insert(0, str(ROOT / "scripts"))
+from stage_static import STATIC_DIRS, STATIC_FILES  # noqa: E402
+
+PASSTHROUGH_DIRS = {"assets", *STATIC_DIRS}
 
 # Empirically calibrated readability thresholds against Zensical's ~688px
 # desktop reading column (1280x900 viewport, 16px base Mermaid node font).
@@ -226,7 +229,7 @@ def default_evidence_dir() -> Path:
 
 
 def discover_doc_pages(site_dir: Path) -> list[str]:
-    """Return URL paths for built Zensical pages, excluding legacy passthroughs."""
+    """Return URL paths for built Zensical pages, excluding static passthroughs."""
     pages: list[str] = []
     for html in sorted(site_dir.rglob("index.html")):
         rel = html.relative_to(site_dir)
@@ -345,13 +348,7 @@ def cmd_doctor(_args: argparse.Namespace) -> int:
         "site_dir_exists": SITE_DIR.is_dir(),
         "required_outputs": {
             rel: (SITE_DIR / rel).is_file()
-            for rel in (
-                "index.html",
-                "search.json",
-                "CNAME",
-                "roi-model/index.html",
-                "scijava-common/scijava-common.html",
-            )
+            for rel in ("index.html", "search.json", *STATIC_FILES)
         },
     }
     try:
@@ -606,20 +603,19 @@ def cmd_search(args: argparse.Namespace) -> int:
         item.get("location", "")
         for item in search_json.get("items", [])
         if any(
-            item.get("location", "").startswith(prefix)
-            for prefix in ("roi-model/", "scijava-common/", "roi-model#", "scijava-common#")
+            item.get("location", "") == d or item.get("location", "").startswith((d + "/", d + "#"))
+            for d in STATIC_DIRS
         )
-        or item.get("location", "") in ("roi-model", "scijava-common")
     ]
 
     result: dict[str, Any] = {
         "evidence_dir": str(out_dir),
         "index_items": len(search_json.get("items", [])),
-        "legacy_index_leaks": leaks,
+        "passthrough_index_leaks": leaks,
     }
     failures: list[str] = []
     if leaks:
-        failures.append(f"Legacy archives leaked into search.json: {leaks}")
+        failures.append(f"Static passthroughs leaked into search.json: {leaks}")
 
     with serve_site(SITE_DIR) as base_url:
         with sync_playwright() as p:
@@ -688,8 +684,7 @@ def cmd_passthrough(args: argparse.Namespace) -> int:
             "/",
             "/search.json",
             "/assets/scijava-icon.png",
-            "/roi-model/",
-            "/scijava-common/scijava-common.html",
+            *(f"/{d}/" for d in STATIC_DIRS),
         ):
             try:
                 with urllib.request.urlopen(base_url + ep, timeout=5) as r:
@@ -709,9 +704,9 @@ def cmd_passthrough(args: argparse.Namespace) -> int:
                 page.goto(base_url + "/", wait_until="networkidle")
                 nav_text = page.locator("nav[aria-label='Navigation']").inner_text()
                 checks["nav_items"] = [line.strip() for line in nav_text.splitlines() if line.strip()]
-                for forbidden in ("roi-model", "scijava-common"):
+                for forbidden in STATIC_DIRS:
                     if forbidden in nav_text.lower():
-                        failures.append(f"Legacy archive {forbidden!r} leaked into sidebar nav.")
+                        failures.append(f"Static passthrough {forbidden!r} leaked into sidebar nav.")
 
                 initial_scheme = page.locator("body").get_attribute("data-md-color-scheme")
                 toggled_schemes = [initial_scheme]
@@ -763,7 +758,7 @@ def main(argv: list[str] | None = None) -> int:
     p_search.add_argument("--empty-query", default="zzznomatch999", help="Query expected to return 0 results.")
     p_search.add_argument("--out", help="Evidence output directory (default: OS temp dir).")
 
-    p_pass = sub.add_parser("passthrough", help="Verify CNAME, legacy archive URLs, nav isolation, and theme toggle.")
+    p_pass = sub.add_parser("passthrough", help="Verify CNAME, static passthrough URLs, nav isolation, and theme toggle.")
     p_pass.add_argument("--out", help="Evidence output directory (default: OS temp dir).")
 
     args = parser.parse_args(argv)

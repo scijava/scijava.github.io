@@ -1,6 +1,6 @@
 ---
 name: verify-scijava-docs
-description: "Verify the scijava.org Zensical documentation site end to end in headless Chromium: Markdown portability checks, clean build and static staging, client-side search, navigation, legacy passthrough URLs, and quantitative plus visual Mermaid diagram readability inspection. Use after any docs, diagram, theme, or build change in scijava/scijava.github.io."
+description: "Verify the scijava.org Zensical documentation site end to end in headless Chromium: Markdown portability checks, clean build and static staging, client-side search, navigation, static passthrough URLs, and quantitative plus visual Mermaid diagram readability inspection. Use after any docs, diagram, theme, or build change in scijava/scijava.github.io."
 ---
 
 # Verify scijava.org documentation
@@ -11,7 +11,7 @@ Read [`features/README.md`](features/README.md) before driving individual journe
 
 ## Launch
 
-Build the complete production artifact (`site/`) from `docs/` and stage root static passthrough files (`CNAME`, `favicon.png`, `roi-model/`, `scijava-common/`):
+Build the complete production artifact (`site/`) from `docs/` and stage root static passthrough files (`STATIC_FILES` and `STATIC_DIRS` in `scripts/stage_static.py`; currently `CNAME` and `favicon.png`):
 
 ```bash
 uv run --with playwright python .agents/skills/verify-scijava-docs/scripts/verify_site.py build
@@ -23,7 +23,7 @@ This runs three repo steps in sequence:
 2. `uvx zensical build --clean`
 3. `uv run python scripts/stage_static.py`
 
-A run is ready when `build` exits `0` and prints `OK: Staged CNAME, favicon.png, roi-model, scijava-common into site/.`.
+A run is ready when `build` exits `0` and prints `OK: Staged CNAME, favicon.png into site/.` (plus any `STATIC_DIRS` entries).
 
 **Isolation:** `verify_site.py` starts its own temporary `http.server` bound to `127.0.0.1:0` (OS-assigned ephemeral port) for the duration of each `inspect`, `search`, or `passthrough` subcommand and shuts it down in a `finally` block. Concurrent verification runs do not collide, and a human preview running `uvx zensical serve` on port `8000` is never touched.
 
@@ -47,10 +47,10 @@ Run all three runtime checks against the built `site/` directory, passing a shar
 # 1. Inspect every built doc page and audit all Mermaid diagrams (light + dark)
 uv run --with playwright python .agents/skills/verify-scijava-docs/scripts/verify_site.py inspect --themes light,dark --out <EVIDENCE_DIR>
 
-# 2. Verify client-side search UI and confirm legacy archives stay out of search.json
+# 2. Verify client-side search UI and confirm static passthroughs stay out of search.json
 uv run --with playwright python .agents/skills/verify-scijava-docs/scripts/verify_site.py search --query "SciJava" --out <EVIDENCE_DIR>
 
-# 3. Verify CNAME, unlinked legacy passthrough URLs, sidebar nav isolation, and dark-mode toggle
+# 3. Verify CNAME, unlinked static passthrough URLs, sidebar nav isolation, and dark-mode toggle
 uv run --with playwright python .agents/skills/verify-scijava-docs/scripts/verify_site.py passthrough --out <EVIDENCE_DIR>
 ```
 

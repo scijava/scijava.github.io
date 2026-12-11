@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Stage root static passthrough assets into the built Zensical site/ directory.
 
-Keeping legacy HTML directories (roi-model/ and scijava-common/) at the
-repository root avoids noisy Git file moves and prevents legacy Markdown files
-inside scijava-common/ from leaking into the Zensical navigation or search index.
+STATIC_FILES and STATIC_DIRS live at the repository root and are copied into
+site/ verbatim, outside the Zensical navigation and search index. STATIC_DIRS
+is empty for now, but available for any future non-Zensical static content.
 """
 
 from __future__ import annotations
@@ -15,8 +15,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE_DIR = ROOT / "site"
 
-STATIC_FILES = ("CNAME", "favicon.png")
-STATIC_DIRS = ()
+STATIC_FILES: tuple[str, ...] = ("CNAME", "favicon.png")
+STATIC_DIRS: tuple[str, ...] = ()
 
 
 def main() -> int:
@@ -44,21 +44,15 @@ def main() -> int:
             shutil.rmtree(dst)
         shutil.copytree(src, dst)
 
-    required_outputs = [
-        SITE_DIR / "index.html",
-        SITE_DIR / "search.json",
-        SITE_DIR / "CNAME",
-        SITE_DIR / "roi-model" / "index.html",
-        SITE_DIR / "scijava-common" / "scijava-common.html",
-    ]
-    missing = [str(p) for p in required_outputs if not p.is_file()]
+    required_files = [SITE_DIR / "index.html", SITE_DIR / "search.json"]
+    required_files += [SITE_DIR / name for name in STATIC_FILES]
+    missing = [str(p) for p in required_files if not p.is_file()]
+    missing += [str(SITE_DIR / d) for d in STATIC_DIRS if not (SITE_DIR / d).is_dir()]
     if missing:
         print(f"ERROR: Built site is missing expected files: {', '.join(missing)}", file=sys.stderr)
         return 1
 
-    print(
-        f"OK: Staged {', '.join(STATIC_FILES + STATIC_DIRS)} into {SITE_DIR.name}/."
-    )
+    print(f"OK: Staged {', '.join(STATIC_FILES + STATIC_DIRS)} into {SITE_DIR.name}/.")
     return 0
 
 

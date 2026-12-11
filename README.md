@@ -21,5 +21,5 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) before writing or editing pages. Coding 
 - `docs/`: Markdown source pages and site assets.
 - `zensical.toml`: Site navigation, theme, and minimal portable Markdown extension config.
 - `scripts/check_markdown.py`: CI check rejecting non-portable PyMdown and MkDocs syntax.
-- `scripts/stage_static.py`: Copies `CNAME`, `favicon.png`, and unlinked legacy archives (`roi-model/`, `scijava-common/`) into `site/` without indexing them into navigation or search.
+- `scripts/stage_static.py`: Copies `CNAME`, `favicon.png`, and any `STATIC_DIRS` into `site/` without indexing them into navigation or search.
 - `.github/workflows/docs.yml`: PR verification and GitHub Pages deployment workflow.

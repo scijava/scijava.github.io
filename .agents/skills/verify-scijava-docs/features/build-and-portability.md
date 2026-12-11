@@ -6,7 +6,7 @@ Every change to `docs/` passes the CommonMark portability linter (rejecting PyMd
 
 - `portability-lint` passes `scripts/check_markdown.py docs` with zero non-portable PyMdown constructs (`!!!`, `===`, `--8<--`, `attr_list`, `==mark==`, `^^ins^^`, `++keys++`, `:emoji:`, or `icon:` front matter).
 - `zensical-clean-build` builds `site/` with `uvx zensical build --clean` reporting `No issues found`.
-- `static-staging` stages `CNAME`, `favicon.png`, `roi-model/`, and `scijava-common/` into `site/` via `scripts/stage_static.py` and confirms all required outputs exist.
+- `static-staging` stages `STATIC_FILES` (`CNAME`, `favicon.png`) and any `STATIC_DIRS` into `site/` via `scripts/stage_static.py` and confirms all required outputs exist.
 
 ## How to get to it (user POV)
 
@@ -21,7 +21,7 @@ Preconditions:
 
 Steps:
 
-- **Run full build pipeline.** Run `uv run --with playwright python .agents/skills/verify-scijava-docs/scripts/verify_site.py build`. Confirm exit code `0` and stdout lines: `OK: <N> Markdown file(s) passed CommonMark portability checks.`, `No issues found`, and `OK: Staged CNAME, favicon.png, roi-model, scijava-common into site/.`.
+- **Run full build pipeline.** Run `uv run --with playwright python .agents/skills/verify-scijava-docs/scripts/verify_site.py build`. Confirm exit code `0` and stdout lines: `OK: <N> Markdown file(s) passed CommonMark portability checks.`, `No issues found`, and `OK: Staged CNAME, favicon.png into site/.`.
 - **Confirm readiness via doctor.** Run `uv run --with playwright python .agents/skills/verify-scijava-docs/scripts/verify_site.py doctor`. Confirm `"ready": true` and exit code `0`.
 
 ## Gotchas

@@ -36,6 +36,6 @@ Each feature file starts with an H1 title and one paragraph describing the user-
 ## Features
 
 - [Mermaid diagrams and readability](./diagrams.md) covers SVG rendering, clickable links, quantitative layout checks, and visual screenshot inspection in light and dark themes.
-- [Client-side search](./search.md) covers opening search, matching queries, empty states, and excluding legacy passthrough archives from `search.json`.
-- [Navigation, themes, and legacy passthroughs](./navigation-and-passthrough.md) covers sidebar navigation, light/dark palette switching, `CNAME`, and unlinked `roi-model/` and `scijava-common/` routes.
+- [Client-side search](./search.md) covers opening search, matching queries, empty states, and excluding static passthrough directories from `search.json`.
+- [Navigation, themes, and static passthroughs](./navigation-and-passthrough.md) covers sidebar navigation, light/dark palette switching, `CNAME`, and unlinked `STATIC_DIRS` routes.
 - [Build and CommonMark portability](./build-and-portability.md) covers rejecting PyMdown-only syntax, building cleanly with Zensical, and staging static passthroughs.
