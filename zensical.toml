@@ -1,0 +1,91 @@
+[project]
+site_name = "SciJava"
+site_url = "https://scijava.org/"
+site_description = "SciJava: foundational Java libraries for scientific computing, and the team and infrastructure behind them."
+repo_url = "https://github.com/scijava/scijava.github.io"
+repo_name = "scijava/scijava.github.io"
+edit_uri = "edit/master/docs/"
+extra_css = ["stylesheets/extra.css"]
+
+nav = [
+  { "Home" = "index.md" },
+  { "Components" = [
+    "components/index.md",
+    { "SciJava Common" = "components/scijava-common.md" },
+    { "Software stack" = "components/stack.md" },
+  ] },
+  { "Team" = [
+    { "Philosophy" = "team/philosophy.md" },
+    { "Open source" = "team/open-source.md" },
+    { "Governance" = "team/governance.md" },
+    { "Working together" = "team/working-together.md" },
+    { "Roles" = "team/roles.md" },
+    { "Issues and milestones" = "team/issues-and-milestones.md" },
+  ] },
+  { "Build and release" = [
+    { "Maven" = "build/maven.md" },
+    { "Maven repositories" = "build/maven-and-repos.md" },
+    { "Parent POMs and BOM" = "build/parent-poms.md" },
+    { "Versioning" = "build/versioning.md" },
+    { "Reproducible builds" = "build/reproducible-builds.md" },
+    { "CI and release scripts" = "build/ci-and-releasing.md" },
+    { "Release lifecycle" = "build/lifecycle.md" },
+    { "Multi-module releases" = "build/multi-module.md" },
+    { "BOM validation (pombast)" = "build/pombast.md" },
+    { "Hosted Javadoc" = "build/javadoc.md" },
+    { "Services and hosting" = "build/hosting.md" },
+  ] },
+  { "Reference" = [
+    { "Glossary" = "glossary.md" },
+    { "About" = "about/index.md" },
+    { "Funding" = "about/funding.md" },
+  ] },
+]
+
+[project.theme]
+language = "en"
+logo = "assets/scijava-icon.png"
+favicon = "assets/scijava-icon.png"
+features = [
+  "content.action.edit",
+  "content.action.view",
+  "content.code.copy",
+  "navigation.footer",
+  "navigation.indexes",
+  "navigation.instant",
+  "navigation.instant.prefetch",
+  "navigation.path",
+  "navigation.sections",
+  "navigation.top",
+  "navigation.tracking",
+  "search.highlight",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme)"
+toggle.icon = "lucide/sun-moon"
+toggle.name = "Switch to light mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to system preference"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/github"
+link = "https://github.com/scijava"
+
+[project.markdown_extensions]
+toc.permalink = true
+pymdownx.highlight.anchor_linenums = true
+pymdownx.highlight.pygments_lang_class = true
+pymdownx.superfences.custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]

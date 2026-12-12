@@ -1,0 +1,30 @@
+div.mermaid {
+  display: flex;
+  justify-content: center;
+  margin: 1.25em 0;
+}
+
+@media screen and (min-width: 76.25em) {
+  .md-nav--primary > .md-nav__list > .md-nav__item > .md-nav__link {
+    font-weight: 700;
+  }
+
+  .md-nav--primary > .md-nav__list > .md-nav__item--section + .md-nav__item {
+    margin-top: 0.4rem;
+  }
+}
+
+/* Project icons, as on the home page: any image under assets/icons/. */
+.md-typeset img[src*="assets/icons/"] {
+  width: 1.6em;
+  height: 1.6em;
+  margin-right: 0.35em;
+  vertical-align: middle;
+}
+
+/* Icons replace the bullet; wrapped lines hang past the icon. */
+.md-typeset li:has(> img[src*="assets/icons/"]:first-child) {
+  list-style: none;
+  padding-left: 1.95em;
+  text-indent: -1.95em;
+}

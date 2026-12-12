@@ -1,0 +1,34 @@
+# Navigation, themes, and static passthroughs
+
+Visitors browse pages through the sidebar navigation, switch between light and dark themes, and rely on a stable `CNAME` and on any static passthrough directories (`STATIC_DIRS` in `scripts/stage_static.py`, currently none) staying live without appearing in the site navigation.
+
+## Sub-features
+
+- `nav-isolation` renders only pages declared in `zensical.toml` inside the `Navigation` sidebar, excluding every `STATIC_DIRS` entry.
+- `theme-toggle` switches the document body palette to dark mode (`data-md-color-scheme="slate"`) via the header palette toggle.
+- `cname-present` ensures `site/CNAME` contains `scijava.org` so GitHub Pages custom domain routing stays intact.
+- `static-passthrough-http` serves `/<dir>/` for each `STATIC_DIRS` entry with HTTP 200 verbatim.
+
+## How to get to it (user POV)
+
+- Browse `/` and verify the left sidebar lists only site sections.
+- Click the header theme toggle icon until dark mode (`slate`) activates.
+- Visit each `STATIC_DIRS` entry, such as `/<dir>/`, directly by URL.
+
+## Driving it with verify_site.py
+
+Preconditions:
+
+- `site/` was freshly built via `verify_site.py build`.
+- `verify_site.py doctor` reports `"ready": true`.
+
+Steps:
+
+- **Run passthrough, nav, and palette check.** Run `uv run --with playwright python .agents/skills/verify-scijava-docs/scripts/verify_site.py passthrough --out <EVIDENCE_DIR>`. Exits `0` and writes `<EVIDENCE_DIR>/passthrough-report.json` and `passthrough-dark-home.png`.
+- **Confirm outputs.** Verify `cname == "scijava.org"`, HTTP `200` on `/`, `/search.json`, `/assets/scijava-icon.png`, and each `/<dir>/` in `STATIC_DIRS`, `"slate"` in `palette_schemes_observed`, and no `STATIC_DIRS` entry in `nav_items`.
+- **Inspect dark-mode screenshot.** Open `<EVIDENCE_DIR>/passthrough-dark-home.png` with `read_file` to verify header icon, sidebar text, and page chrome remain readable in dark mode.
+
+## Gotchas
+
+- Running `uvx zensical serve` serves only what Zensical builds from `docs/`; it does not run `scripts/stage_static.py`. Always run `verify_site.py build` before `passthrough` so `site/CNAME` and any `STATIC_DIRS` are freshly staged.
+- The palette form cycles through three radio states (`system`, `light`, `dark`), so toggling to dark mode may take one or two clicks depending on initial OS preference.
