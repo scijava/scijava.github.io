@@ -28,6 +28,7 @@ flowchart TD
 
 Work on a feature branch when changes depend on unreleased `SNAPSHOT` dependencies or need history cleanup before merge.
 
+- See [`main` or a topic branch?](../team/working-together.md#main-or-a-topic-branch) for when a branch is worth it.
 - Prefix commits that depend on `SNAPSHOT` versions or require rebasing before merge with `WIP:`.
 - Do not use `WIP:` merely for small, self-contained, valid commits.
 - Before opening a pull request or merging, verify every commit on the branch compiles and passes tests with [`check-branch.sh`](ci-and-releasing.md).

@@ -32,6 +32,7 @@ This site builds with **Zensical**, but content must stay portable to plain Comm
 - Include one clean Mermaid diagram near the top of every architecture or workflow page. Prefer vertical (`flowchart TD`) layouts with short edge labels (1 to 3 words), consistent arrow direction (upstream artifact or source feeding downstream target), and concise single-line node names. Quote Mermaid node labels that contain parentheses, brackets, or punctuation.
 - Add Mermaid `click` links on architecture map nodes pointing to their guide pages on this site (or external repositories when no guide page exists yet) instead of duplicating the map in a separate links table.
 - Use short declarative sentences in active voice without filler, em dashes, or decorative emojis. Use "maintainer" consistently (avoid jargon such as "operator").
+- When migrating or editing prose written by a person, preserve the author's voice, humor, and rationale. Change only what is wrong, outdated, or out of scope. This takes precedence over the style and length rules above. Keep the reasons behind a decision, since readers cannot recover them from the source code.
 - Name exact public repositories, scripts, flags, and URLs. Mark in-progress or unshipped work clearly so docs do not claim automation that is not live yet.
 
 ## Security and privacy boundary

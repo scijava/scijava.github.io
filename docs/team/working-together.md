@@ -51,6 +51,27 @@ Review locally, fix any problems ourselves, let CI check the revised branch, the
 
 Commit directly to `main`, or to a topic branch merged with `git merge --no-ff` to keep related commits grouped. A pull request is not required.
 
+### `main` or a topic branch?
+
+Getting changes onto `main` quickly avoids conflicts between long-running branches, puts the change in the next `SNAPSHOT` build for others to test, and leaves fewer branches to keep track of. The choice is a judgment call.
+
+Push directly to `main` when the change is:
+
+- a bug fix you are confident in;
+- a small addition that brings no significant maintenance burden;
+- to an incubating component (versioned `0.x`), which makes no promise of backward compatibility.
+
+Use a topic branch when the change:
+
+- breaks backward compatibility;
+- adds significant new API, which must stay compatible once released;
+- is unfinished, or leaves the code worse off in some way for now;
+- may be contentious, so others should have a chance to discuss it.
+
+Landing on `main` does not set a change in stone. If a problem turns up, amend or revert it just as quickly.
+
+### Asking for review
+
 When you want another person's review, open a pull request and request it, or point them at the branch. Either works. Choose by the scope of the change and the reviewer's preference.
 
 ## Commits and history
@@ -58,6 +79,7 @@ When you want another person's review, open a pull request and request it, or po
 - `main` is permanent and stable. Never force-push it.
 - Every commit on `main` compiles and passes tests, so `git bisect` keeps working.
 - Make each commit one conceptual change. Put context the diff cannot show, such as motivation or rejected approaches, in the message body.
+- If you must stop in the middle, commit to a topic branch with a `WIP` subject and push, so no work is lost. Clean it up before merging.
 - Prefer merging to rebasing on shared history. Rebase freely on your own topic branches, for example with `git commit --fixup` and `git rebase --autosquash`.
 
 ## Disclosing AI assistance

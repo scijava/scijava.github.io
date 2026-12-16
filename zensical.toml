@@ -12,6 +12,7 @@ nav = [
   { "Components" = [
     "components/index.md",
     { "SciJava Common" = "components/scijava-common.md" },
+    { "Logging" = "components/logging.md" },
     { "Software stack" = "components/stack.md" },
   ] },
   { "Team" = [
@@ -20,6 +21,7 @@ nav = [
     { "Governance" = "team/governance.md" },
     { "Working together" = "team/working-together.md" },
     { "Roles" = "team/roles.md" },
+    { "Coding style" = "team/coding-style.md" },
     { "Issues and milestones" = "team/issues-and-milestones.md" },
   ] },
   { "Build and release" = [
@@ -31,6 +33,7 @@ nav = [
     { "CI and release scripts" = "build/ci-and-releasing.md" },
     { "Release lifecycle" = "build/lifecycle.md" },
     { "Multi-module releases" = "build/multi-module.md" },
+    { "Uber-JARs" = "build/uber-jars.md" },
     { "BOM validation (pombast)" = "build/pombast.md" },
     { "Hosted Javadoc" = "build/javadoc.md" },
     { "Services and hosting" = "build/hosting.md" },

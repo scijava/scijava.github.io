@@ -52,7 +52,7 @@ Some core services:
 | `DisplayService` | Tracks displays and creates new ones to show data. |
 | `MenuService` | Builds the application's menu structure. |
 | `OptionsService`, `PrefService` | Manages settings and persisted preferences. |
-| `LogService`, `StatusService` | Logs messages and reports progress. |
+| `LogService`, `StatusService` | Logs messages (see [Logging](logging.md)) and reports progress. |
 | `ThreadService` | Manages multithreading. |
 | `AppService`, `PlatformService` | Tracks the applications in the context, and adapts to the operating system and Java version. |
 
