@@ -13,7 +13,7 @@ Scientific applications need many of the same things. Users want to extend them 
 
 SciJava solves these problems once, in libraries that are not specific to any one application or even to images. Projects with separate funding and governance build on the same foundation, so a fix or feature in one benefits all of them. See [About](about/index.md) for how the collaboration began.
 
-## What is in it
+## What the foundational SciJava layer includes
 
 - **[SciJava Common](components/scijava-common.md):** a plugin framework and application container. Plugins are discovered automatically, and any behavior can be replaced by a plugin.
 - **[Extensions and user interfaces](components/index.md):** tables, search, plots, I/O, and a Swing user interface, all built as plugins.
