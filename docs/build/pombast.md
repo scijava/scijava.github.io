@@ -40,7 +40,7 @@ This page covers what `pombast` checks and how to act on its results. For how it
 - **Binary compatibility:** runs the component's tests against its *released* classes. This catches runtime breakage, such as `NoSuchMethodError`, that a downstream user would hit without recompiling.
 - **Source compatibility:** rebuilds the component from source and runs its tests. This catches compile-time breakage, such as ambiguous overloads.
 
-Exceptions, such as tests that need hardware unavailable on CI or are known to be flaky, live in `pom-scijava`'s [`pombast.toml`](https://github.com/scijava/pom-scijava/blob/master/pombast.toml), each with a comment explaining why.
+Exceptions, such as tests that need hardware unavailable on CI or are known to be flaky, live in `pom-scijava`'s [`pombast.toml`](https://github.com/scijava/pom-scijava/blob/-/pombast.toml), each with a comment explaining why.
 
 ## When it runs
 

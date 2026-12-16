@@ -4,7 +4,7 @@ site_url = "https://scijava.org/"
 site_description = "SciJava: foundational Java libraries for scientific computing, and the team and infrastructure behind them."
 repo_url = "https://github.com/scijava/scijava.github.io"
 repo_name = "scijava/scijava.github.io"
-edit_uri = "edit/master/docs/"
+edit_uri = "edit/main/docs/"
 extra_css = ["stylesheets/extra.css"]
 
 nav = [
