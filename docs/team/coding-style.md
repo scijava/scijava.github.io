@@ -88,3 +88,7 @@ Prefer private fields and methods to protected ones.
 - **Field access cannot be intercepted.** Not even a bytecode library can reliably add behavior later when outside code reads or writes a field. ImageJ2 hit this problem with the original ImageJ: when a plugin changes a non-private ImageJ field, ImageJ2 cannot tell that it must update its matching state. We still have essentially no solution to this dilemma (the best we have come up with so far is polling, which is complex and error prone).
 
 Simple data structures in the style of `java.awt.Rectangle` are a reasonable exception. So are event handler methods, which are protected to avoid unused method warnings and to let subclasses override them.
+
+## Default interface methods
+
+Prefer default interface methods to abstract base classes where feasible. It is often possible to avoid an abstract base class altogether, or minimize it to only object state fields and the methods manipulating them.
