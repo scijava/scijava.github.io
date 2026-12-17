@@ -32,13 +32,13 @@ Write Javadoc as you add code, rather than leaving it for later. The goal is Jav
 
 Comment only where the code needs it. These tokens have specific meanings:
 
-| Token | Use it for |
-|---|---|
-| `NB` | Code that may be unintuitive or surprising, with an explanation. |
-| `HACK` | Code that is less than ideal but necessary in practice. |
+| Token   | Use it for                                                                                             |
+|---------|--------------------------------------------------------------------------------------------------------|
+| `NB`    | Code that may be unintuitive or surprising, with an explanation.                                       |
+| `HACK`  | Code that is less than ideal but necessary in practice.                                                |
 | `FIXME` | Code that is wrong or broken and needs repair soon. Include the initials of the responsible developer. |
-| `TODO` | Work that is needed, but not urgently. |
-| `TEMP` | Temporary code to remove as soon as possible. |
+| `TODO`  | Work that is needed, but not urgently.                                                                 |
+| `TEMP`  | Temporary code to remove as soon as possible.                                                          |
 
 ## Formatting
 

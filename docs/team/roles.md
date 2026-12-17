@@ -32,16 +32,16 @@ Team tab`"]
 
 ## The roles
 
-| Role | Commitment | Counted on the Team tab |
-|---|---|---|
-| `founder` | Created the project. Implies no current responsibility. | Nothing |
-| `lead` | Makes decisions: release timing, scope, and which features go in. | Nothing |
-| `developer` | Adds new features and enhancements. | Open `enhancement` issues not marked `unscheduled` |
-| `debugger` | Fixes bugs. | Open `bug` issues |
-| `reviewer` | Reviews pull requests. | Open pull requests |
-| `support` | Answers community questions and issue reports, and keeps the issue tracker organized. | Open issues |
+| Role         | Commitment | Counted on the Team tab |
+|--------------|------------|-------------------------|
+| `founder`    | Created the project. Implies no current responsibility. | Nothing |
+|  `lead`      | Makes decisions: release timing, scope, and which features go in. | Nothing |
+| `developer`  | Adds new features and enhancements. | Open `enhancement` issues not marked `unscheduled` |
+| `debugger`   | Fixes bugs. | Open `bug` issues |
+| `reviewer`   | Reviews pull requests. | Open pull requests |
+| `support`    | Answers community questions and issue reports, and keeps the issue tracker organized. | Open issues |
 | `maintainer` | Merges pull requests and cuts releases. | Components that need a release |
-| Contributor | Listed under `<contributors>` rather than `<developers>`. Contributed to the project. Implies no current responsibility. | Nothing |
+| Contributor  | Listed under `<contributors>` rather than `<developers>`. Contributed to the project. Implies no current responsibility. | Nothing |
 
 People often hold several roles. A component with no one in a role has no one pledged to that work, which tells users what to expect.
 
@@ -72,23 +72,23 @@ A component's declared team tells users what to expect from it. Two statuses sum
 
 **Development status** says what to expect of a component's future.
 
-| Status | Meaning | Derived from |
-|---|---|---|
+| Status   | Meaning | Derived from |
+|----------|---------|--------------|
 | Unstable | Under heavy development. The API changes between releases. | A `developer`, and a [`0.x` version](../build/versioning.md#maturity-levels) |
-| Active | New features are being added. API breakages are kept as limited as possible. | A `developer`, and a version of `1.0.0` or later |
-| Stable | No new features are under development. The API is stable. | No `developer` |
+| Active   | New features are being added. API breakages are kept as limited as possible. | A `developer`, and a version of `1.0.0` or later |
+| Stable   | No new features are under development. The API is stable. | No `developer` |
 | Obsolete | The project is discontinued. | Declared by hand. The POM does not distinguish it from Stable. |
 
 ### Support status
 
 **Support status** says how the team responds to questions and issue reports. It follows directly from the roles.
 
-| Status | Meaning | Derived from |
-|---|---|---|
-| Active | Someone responds to questions on [community channels](../about/index.md#community-channels) and addresses issue reports. The team makes a best effort to fix reported bugs within a reasonable time. | `support` and `debugger` |
+| Status  | Meaning | Derived from |
+|---------|---------|--------------|
+| Active  | Someone responds to questions on [community channels](../about/index.md#community-channels) and addresses issue reports. The team makes a best effort to fix reported bugs within a reasonable time. | `support` and `debugger` |
 | Partial | Someone responds to questions and issue reports, but reported bugs may not be fixed in a timely manner. | `support`, but no `debugger` |
 | Minimal | Someone is pledged to the project, but not to support. Responses may be slow. | No `support`, but a `debugger`, `reviewer`, or `maintainer` |
-| None | No one is pledged to support the project. Questions and issue reports may go unanswered. | None of `support`, `debugger`, `reviewer`, or `maintainer` |
+| None    | No one is pledged to support the project. Questions and issue reports may go unanswered. | None of `support`, `debugger`, `reviewer`, or `maintainer` |
 
 The [ImageJ wiki](https://imagej.net/) shows both statuses in the sidebar of each component's page, derived from the component's latest released POM.
 

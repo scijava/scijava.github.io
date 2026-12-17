@@ -40,21 +40,21 @@ A context is a collection of **services**. Each service is defined by an interfa
 
 Some core services:
 
-| Service | Responsibility |
-|---|---|
-| `PluginService` | Tracks available plugins. |
-| `ModuleService`, `CommandService` | Tracks modules and commands, and runs them. |
-| `ScriptService` | Tracks script languages and runs scripts as modules. |
-| `EventService` | Publishes events and lets interested parties subscribe. |
-| `IOService` | Opens and saves data with format plugins. |
-| `ConvertService` | Converts objects between types. |
-| `UIService` | Discovers and launches user interfaces. |
-| `DisplayService` | Tracks displays and creates new ones to show data. |
-| `MenuService` | Builds the application's menu structure. |
-| `OptionsService`, `PrefService` | Manages settings and persisted preferences. |
-| `LogService`, `StatusService` | Logs messages (see [Logging](logging.md)) and reports progress. |
-| `ThreadService` | Manages multithreading. |
-| `AppService`, `PlatformService` | Tracks the applications in the context, and adapts to the operating system and Java version. |
+| Service                           | Responsibility                                                                               |
+|-----------------------------------|----------------------------------------------------------------------------------------------|
+| `PluginService`                   | Tracks available plugins.                                                                    |
+| `ModuleService`, `CommandService` | Tracks modules and commands, and runs them.                                                  |
+| `ScriptService`                   | Tracks script languages and runs scripts as modules.                                         |
+| `EventService`                    | Publishes events and lets interested parties subscribe.                                      |
+| `IOService`                       | Opens and saves data with format plugins.                                                    |
+| `ConvertService`                  | Converts objects between types.                                                              |
+| `UIService`                       | Discovers and launches user interfaces.                                                      |
+| `DisplayService`                  | Tracks displays and creates new ones to show data.                                           |
+| `MenuService`                     | Builds the application's menu structure.                                                     |
+| `OptionsService`, `PrefService`   | Manages settings and persisted preferences.                                                  |
+| `LogService`, `StatusService`     | Logs messages (see [Logging](logging.md)) and reports progress.                              |
+| `ThreadService`                   | Manages multithreading.                                                                      |
+| `AppService`, `PlatformService`   | Tracks the applications in the context, and adapts to the operating system and Java version. |
 
 See the [Javadoc](https://javadoc.scijava.org/org.scijava/scijava-common/latest/) for the full set. Downstream layers add their own: ImageJ2 adds services for datasets and overlays, and SCIFIO adds a service for file formats.
 
